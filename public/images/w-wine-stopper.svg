@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Wooden wine stopper"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#9C6B3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 90 h60 v70 h-60 Z" fill="#E7CEA9" stroke-width="6"/>
+    <circle cx="200" cy="70" r="34" fill="#E7CEA9" stroke-width="7"/>
+    <path d="M172 55 q14 -8 28 0 t28 0 M172 73 q16.8 8 33.6 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/>
+    <text x="200" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#6E4626" stroke="none">5</text>
+    <path d="M170 160 q30 18 60 0 v40 q-30 18 -60 0 Z" fill="#E7CEA9" stroke="#6E4626" stroke-width="4"/></g></svg>

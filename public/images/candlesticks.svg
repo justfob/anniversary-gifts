@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Marble and copper candlestick holders"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#B87333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="120" y="250" width="60" height="30" rx="4" fill="#F3E4D3"/>
+    <path d="M135 250 v-90 h30 v90" fill="#F3E4D3"/>
+    <path d="M150 160 v-20" stroke="#A65D2E"/>
+    <path d="M150 140 l8 -25 h-16 z" fill="#F3E4D3" stroke="#A65D2E"/>
+    <rect x="220" y="250" width="60" height="30" rx="4" fill="#F3E4D3"/>
+    <path d="M235 250 v-130 h30 v130" fill="#F3E4D3"/>
+    <path d="M250 120 v-20" stroke="#A65D2E"/>
+    <path d="M250 100 l8 -25 h-16 z" fill="#F3E4D3" stroke="#A65D2E"/></g></svg>

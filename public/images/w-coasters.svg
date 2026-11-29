@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Wooden coaster set"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#9C6B3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="140" cy="150" r="55" fill="#E7CEA9" stroke-width="6"/>
+    <circle cx="260" cy="150" r="55" fill="#E7CEA9" stroke-width="6"/>
+    <circle cx="140" cy="270" r="55" fill="#E7CEA9" stroke-width="6"/>
+    <circle cx="260" cy="270" r="55" fill="#E7CEA9" stroke-width="6"/>
+    <path d="M100 135 q20 -8 40 0 t40 0 M100 153 q24 8 48 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/><path d="M220 135 q20 -8 40 0 t40 0 M220 153 q24 8 48 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/><path d="M100 255 q20 -8 40 0 t40 0 M100 273 q24 8 48 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/><path d="M220 255 q20 -8 40 0 t40 0 M220 273 q24 8 48 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/>
+    <text x="140" y="165" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#6E4626" stroke="none">5</text></g></svg>

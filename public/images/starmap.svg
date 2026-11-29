@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Personalised copper star map print"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#B87333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="60" width="260" height="280" rx="6" fill="#FFFFFF" stroke="#A65D2E"/>
+    <circle cx="130" cy="120" r="4" fill="#B87333" stroke="none"/><circle cx="200" cy="100" r="5" fill="#B87333" stroke="none"/>
+    <circle cx="270" cy="140" r="4" fill="#B87333" stroke="none"/><circle cx="160" cy="190" r="6" fill="#B87333" stroke="none"/>
+    <circle cx="240" cy="220" r="4" fill="#B87333" stroke="none"/><circle cx="120" cy="260" r="5" fill="#B87333" stroke="none"/>
+    <circle cx="290" cy="280" r="4" fill="#B87333" stroke="none"/><circle cx="200" cy="300" r="5" fill="#B87333" stroke="none"/>
+    <path d="M130 120 L200 100 L270 140 M160 190 L240 220 L290 280 M120 260 L200 300" stroke="#A65D2E" stroke-width="1.5"/>
+    <path d="M95 315 h210" stroke="#A65D2E" stroke-width="2"/></g></svg>

@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts3 } from '../../data/gifts3';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(3)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts3.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 3rd wedding anniversary?', a: 'Leather is the traditional third-anniversary gift in both the United States and the United Kingdom. The modern alternative is crystal, and some lists also suggest jade or sunflowers. Leather is the more versatile choice, with gifts ranging from everyday accessories to personalised home décor.' },
+  { q: 'Why is leather associated with three years of marriage?', a: 'Leather starts firm and softens with use, developing a richer colour and character over time. That mirrors a marriage settling into its rhythm: less about novelty, more about strength and comfort. It is protective, long-lasting and improves the more it is lived with.' },
+  { q: 'Can I give both leather and crystal for the third anniversary?', a: 'Yes. Many couples combine the two — a leather keepsake with a crystal vase, or a personalised wallet paired with a crystal ornament. Mixing traditional and modern materials is a thoughtful way to honour both lists.' },
+  { q: 'How do I look after a leather gift?', a: 'Keep leather away from long soaks and direct heat. Wipe it with a soft dry cloth and apply a leather conditioner every few months to keep it supple. Store it out of strong sunlight and stuff bags or journals loosely when not in use to help them hold their shape.' },
+  { q: 'What is a good budget for a 3rd anniversary gift?', a: 'There is no fixed rule. Meaningful leather gifts start around $15 for a bookmark or keychain and rise to $150 or more for a quality wallet, bag or personalised portrait. Thought and personalisation usually matter more than the amount spent.' },
+  { q: 'What is the difference between full-grain and genuine leather?', a: 'Full-grain leather keeps its natural surface and develops the best patina, making it the most durable choice. Genuine leather is a broad label that can include lower grades with a corrected surface. For a gift meant to last, choose full-grain or a reputable top-grain product.' },
+];
+---
+
+<BaseLayout
+  title="3rd Anniversary Gifts: 18 Leather Gift Ideas (2026 Guide)"
+  description="Celebrate three years with 18 leather anniversary gifts — wallets, jewellery, home pieces and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '3rd Anniversary Gifts: 18 Leather Gift Ideas',
+      description: 'A complete guide to the third leather anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 leather anniversary gifts', numberOfItems: gifts3.length,
+      itemListElement: gifts3.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The leather anniversary · year three</p>
+      <h1>Three years, growing stronger together.</h1>
+      <p class="lead">Leather is the traditional gift for a third wedding anniversary — supple, protective and made more beautiful by use. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What three years means</p>
+      <h2>Why leather fits the third anniversary</h2>
+      <p>Three years is when a marriage stops feeling new and starts feeling real. The early intensity gives way to something quieter and more durable — a shared rhythm, a home, a set of habits that belong to two people. Leather mirrors that change remarkably well. It begins firm and structured, then softens and develops a rich patina as it is handled, exactly the way a relationship settles into confidence.</p>
+      <p>Traditions are consistent: leather is the standard third-anniversary material in both the US and the UK, with crystal offered as the modern alternative. Jade and sunflowers are also associated with the year. This guide focuses on leather because it offers the widest range of genuinely useful, personal gifts — from a wallet carried every day to a keepsake that marks the date.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 leather anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts3.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts3.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right leather gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best third-anniversary gift fits a life already in progress. If your partner carries a wallet everywhere, an engraved leather wallet is used daily and noticed constantly. If they enjoy reading, a personalised journal or bookmark becomes part of a weekly ritual. Matching the gift to an existing habit matters more than the price tag.</p>
+      <h3>Know your leather grades</h3>
+      <p>Full-grain leather keeps the natural surface and develops the best patina; top-grain is sanded and finished for a smoother look; genuine leather is a broad term that can cover lower grades. For a gift meant to last decades, full-grain or high-quality top-grain is worth the extra cost. Ask the maker which grade they use rather than trusting the word genuine.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Embossed initials, a laser-etched date, a short message or the coordinates of a meaningful place turn a good leather object into a personal one. Debossing presses the design into the grain and lasts longest; foil stamping looks sharp but can wear. Request a proof before the maker commits, and keep the text short and specific.</p>
+      <h3>Colour and finish matter</h3>
+      <p>Brown and tan leather ages warmly and hides scuffs; black is formal and sleek but shows wear more readily; natural undyed leather will darken noticeably over time. A smooth finish suits a work wallet, while a pebbled grain stands up better to daily handling. Choose a tone that fits what the recipient already carries.</p>
+      <h3>Think about care</h3>
+      <p>Leather dislikes prolonged soaking and direct heat. Wipe it with a soft dry cloth and condition it every few months with a quality leather balm. Stored away from sunlight and kept supple, a leather gift will outlast the occasion and grow more character with each passing year.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>3rd anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/2nd/" class="card year-card"><div class="num">2<span class="serif" style="font-size:1.1rem;vertical-align:top">nd</span></div><div class="alias">Cotton anniversary</div></a>
+        <a href="/anniversaries/4th/" class="card year-card"><div class="num">4<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Flower anniversary</div></a>
+        <a href="/materials/leather/" class="card year-card"><div class="alias">All leather gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

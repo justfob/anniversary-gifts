@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts17 } from '../../data/gifts17';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(17)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts17.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 17th wedding anniversary?', a: 'Furniture is both the traditional and modern seventeenth-anniversary gift in most lists. Amethyst and pot marigolds are also associated with the year. The range is wide, from a statement armchair or dining table to a small personalised keepsake for the home.' },
+  { q: 'Why is furniture associated with seventeen years of marriage?', a: 'Furniture gathers the story of a home — shared meals, long conversations and years of everyday use. It is built to last and becomes more meaningful as it is lived with, a fitting emblem for a marriage that has settled deeply into a shared life.' },
+  { q: 'Is solid wood better than veneer?', a: 'Solid hardwood lasts for decades, can be refinished and handles damage better, but costs more and can move with humidity. Veneer over engineered board offers a similar look at lower cost and greater dimensional stability, though it cannot be refinished many times. Choose based on budget, use and how long you expect to keep the piece.' },
+  { q: 'What should I measure before buying furniture as a gift?', a: 'Measure the intended space, including width, depth and height, plus doorways, hallways and stairwells along the delivery route. Note nearby radiators, sockets and windows. For seating, also consider the recipient’s height and the room’s existing scale so the piece fits comfortably.' },
+  { q: 'What is a good budget for a 17th anniversary gift?', a: 'There is no fixed rule. Meaningful furniture gifts start around $30 for a small stool, frame or keepsake box and rise well into the hundreds for a quality chair, table or bookshelf. Personalisation and fit to the home matter more than the amount spent.' },
+  { q: 'How do I look after a furniture gift?', a: 'Dust regularly with a soft cloth, use cleaners suited to the specific finish and tighten joints occasionally. Keep wood and fabric out of prolonged direct sunlight to prevent fading, and use coasters and pads to protect surfaces. With sensible care, furniture improves with age.' },
+];
+---
+
+<BaseLayout
+  title="17th Anniversary Gifts: 18 Furniture Gift Ideas (2026 Guide)"
+  description="Celebrate seventeen years with 18 furniture anniversary gifts — chairs, tables, lighting, storage and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '17th Anniversary Gifts: 18 Furniture Gift Ideas',
+      description: 'A complete guide to the seventeenth furniture anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 furniture anniversary gifts', numberOfItems: gifts17.length,
+      itemListElement: gifts17.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The furniture anniversary · year seventeen</p>
+      <h1>Seventeen years, built into the home.</h1>
+      <p class="lead">Furniture is the traditional gift for a seventeenth wedding anniversary — the pieces that gather a family story around them. Here are 18 different ways to give it, chosen for different budgets, spaces and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What seventeen years means</p>
+      <h2>Why furniture fits the seventeenth anniversary</h2>
+      <p>Seventeen years is the anniversary of the home as it has actually become. The flat-pack beginnings are long gone; what remains is a collection of pieces chosen together, worn in by daily life and quietly holding a family history. Furniture is a natural emblem. It is useful, substantial and gradually marked by the meals, conversations and late nights that happen around it.</p>
+      <p>Furniture is both the traditional and modern seventeenth-anniversary material in most lists, and amethyst and pot marigolds are also associated with the year. This guide focuses on pieces that fit real homes — from an armchair and a bookshelf to a small personalised keepsake that carries the meaning of the year without demanding a whole room.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 furniture anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts17.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts17.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right furniture gift</h2>
+      <h3>Start with the room, not the material</h3>
+      <p>The best seventeenth-anniversary gift fits a space that already exists. Measure the intended spot before buying, note doorways and stairwells for delivery, and consider what the piece replaces. A well-chosen side table used every day means more than an impressive item that does not fit the room.</p>
+      <h3>Know your materials and build</h3>
+      <p>Solid hardwood such as oak, walnut or ash lasts for decades and can be refinished; veneer over engineered board looks similar but is less forgiving of damage. Check joinery: dovetail and mortise-and-tenon joints outlast staples and glue. For metal pieces, powder-coated or sealed finishes resist rust and wear far better than bare surfaces.</p>
+      <h3>Scale, comfort and function</h3>
+      <p>For seating, sit in it if you can and check seat height, depth and back support. For tables, allow comfortable clearance around each side. Consider how the piece will be used daily rather than how it looks in a showroom. Multi-functional furniture such as an ottoman with storage earns its place in a smaller home.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>An engraved plaque on a bench, a custom stain on a bookshelf or a hand-painted date on a small keepsake box turns furniture into a personal gift. Keep lettering discreet and suited to the piece. For larger items, ask about lead time and whether the maker can accommodate a short inscription before ordering.</p>
+      <h3>Delivery and longevity</h3>
+      <p>Check delivery costs, assembly requirements and return terms before buying, especially for large items. Dust and polish wood with products suited to its finish, tighten joints occasionally and keep furniture out of prolonged direct sunlight. With sensible care, a furniture gift becomes part of the home for many anniversaries to come.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>17th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/16th/" class="card year-card"><div class="num">16<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Wax anniversary</div></a>
+        <a href="/anniversaries/18th/" class="card year-card"><div class="num">18<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Porcelain anniversary</div></a>
+        <a href="/materials/furniture/" class="card year-card"><div class="alias">All furniture gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Copper calendar keychain"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#B87333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="140" y="90" width="120" height="130" rx="10" fill="#F3E4D3"/>
+    <path d="M140 125 h120" stroke="#A65D2E" stroke-width="3"/>
+    <path d="M170 90 v-18 M230 90 v-18" stroke="#A65D2E" stroke-width="5"/>
+    <circle cx="200" cy="75" r="24" fill="#FFFFFF" stroke="#A65D2E" stroke-width="4"/>
+    <text x="200" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="38" fill="#3A2A1E" stroke="none">7</text>
+    <path d="M190 50 C 180 25, 220 25, 210 50" stroke="#A65D2E"/></g></svg>

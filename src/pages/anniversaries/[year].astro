@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { anniversaries } from '../../data/years';
+import { getMaterial } from '../../data/materials';
+
+export function getStaticPaths() {
+  return anniversaries
+    .filter((a) => a.year > 20 && ![21, 22, 25, 35, 45, 55].includes(a.year))
+    .map((a) => ({ params: { year: a.slug }, props: { anniversary: a } }));
+}
+const { anniversary } = Astro.props;
+const primaryMaterialSlug = anniversary.traditional[0].toLowerCase().replace(/[^a-z]+/g, '-');
+const materialHref = getMaterial(primaryMaterialSlug) ? `/materials/${primaryMaterialSlug}/` : '/materials/';
+const fullGuides: Record<number, { url: string; material: string }> = {
+  1: { url: '/anniversaries/1st/', material: 'paper' },
+  2: { url: '/anniversaries/2nd/', material: 'cotton' },
+  3: { url: '/anniversaries/3rd/', material: 'leather' },
+  4: { url: '/anniversaries/4th/', material: 'linen' },
+  5: { url: '/anniversaries/5th/', material: 'wood' },
+  6: { url: '/anniversaries/6th/', material: 'iron' },
+  7: { url: '/anniversaries/7th/', material: 'copper' },
+  8: { url: '/anniversaries/8th/', material: 'bronze' },
+  9: { url: '/anniversaries/9th/', material: 'pottery' },
+  10: { url: '/anniversaries/10th/', material: 'aluminum' },
+  11: { url: '/anniversaries/11th/', material: 'steel' },
+  12: { url: '/anniversaries/12th/', material: 'silk' },
+  13: { url: '/anniversaries/13th/', material: 'lace' },
+  14: { url: '/anniversaries/14th/', material: 'ivory' },
+  15: { url: '/anniversaries/15th/', material: 'crystal' },
+  16: { url: '/anniversaries/16th/', material: 'wax' },
+  17: { url: '/anniversaries/17th/', material: 'furniture' },
+  18: { url: '/anniversaries/18th/', material: 'porcelain' },
+  19: { url: '/anniversaries/19th/', material: 'bronze' },
+  20: { url: '/anniversaries/20th/', material: 'china' },
+  21: { url: '/anniversaries/21st/', material: 'brass' },
+  22: { url: '/anniversaries/22nd/', material: 'copper' },
+  25: { url: '/anniversaries/25th/', material: 'silver' },
+  35: { url: '/anniversaries/35th/', material: 'coral' },
+  45: { url: '/anniversaries/45th/', material: 'sapphire' },
+  55: { url: '/anniversaries/55th/', material: 'gold' },
+};
+const fullGuide = fullGuides[anniversary.year];
+const neighbours = anniversaries.filter((a) => Math.abs(a.year - anniversary.year) <= 2 && a.year !== anniversary.year);
+---
+
+<BaseLayout
+  title={`${anniversary.ordinal} Wedding Anniversary: ${anniversary.traditional.join(' & ')} Gifts`}
+  description={`Meaning, materials and gift ideas for the ${anniversary.ordinal} wedding anniversary. Traditional gift: ${anniversary.traditional.join(', ')}. Modern gift: ${anniversary.modern.join(', ')}.`}
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${anniversary.ordinal} anniversary gifts`,
+    description: anniversary.meaning,
+    articleSection: 'Wedding anniversaries',
+  }}
+>
+  <section class="section-tight">
+    <div class="container">
+      <a href="/anniversaries/" class="back-link">← All anniversaries</a>
+      <div style={`width:64px;height:8px;background:${anniversary.color ?? '#B87333'};border-radius:3px;margin-bottom:20px`}></div>
+      <p class="eyebrow">Wedding anniversary</p>
+      <h1>The {anniversary.ordinal} anniversary</h1>
+      <p class="lead narrow">{anniversary.meaning}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="grid grid-3">
+        <div class="card">
+          <p class="eyebrow">Traditional gift</p>
+          <h3>{anniversary.traditional.join(' & ')}</h3>
+          <p class="muted">The classic material associated with this milestone in the US and many other countries.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Modern gift</p>
+          <h3>{anniversary.modern.join(' & ')}</h3>
+          <p class="muted">A newer alternative that has become popular in recent decades.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Details</p>
+          <h3>{anniversary.gemstone ?? '—'}</h3>
+          <p class="muted">{anniversary.flower ? `Flower: ${anniversary.flower}` : 'Gemstone and flower associations vary by tradition.'}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow">
+      <p class="eyebrow">Gift guide</p>
+      <h2>Finding a gift for year {anniversary.year}</h2>
+      {fullGuide ? (
+        <>
+          <p>We have published a complete guide to this anniversary, with 18 carefully selected gifts, detailed advice for each one and a buying guide to help you choose.</p>
+          <a href={fullGuide.url} class="btn btn-primary">See 18 {fullGuide.material} anniversary gifts →</a>
+        </>
+      ) : (
+        <>
+          <p>Our in-depth guide for this year is being prepared. In the meantime, the principles are the same: choose something made from {anniversary.traditional.join(' or ').toLowerCase()}, or take the modern route with {anniversary.modern.join(' or ').toLowerCase()}. Personalisation almost always makes the gift land better.</p>
+          <p class="muted">You can also browse the {anniversary.traditional[0].toLowerCase()} material page for related ideas, or explore a fully written guide such as the <a href="/anniversaries/7th/" class="copper">7th copper anniversary</a>.</p>
+          <a href={materialHref} class="btn btn-outline btn-sm">Explore {anniversary.traditional[0].toLowerCase()} gifts</a>
+        </>
+      )}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Nearby anniversaries</h2>
+      <div class="grid grid-4">
+        {neighbours.map((a) => (
+          <a href={`/anniversaries/${a.slug}/`} class="card year-card">
+            <div class="num">{a.year}<span class="serif" style="font-size:1.1rem;vertical-align:top">{a.ordinal.slice(String(a.year).length)}</span></div>
+            <div class="alias">{a.alias}</div>
+            <div class="material">{a.traditional.join(' · ')}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

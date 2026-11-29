@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Engraved copper compass"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#B87333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="200" cy="200" r="120" fill="#F3E4D3" stroke-width="8"/>
+    <circle cx="200" cy="200" r="95" fill="#FFFFFF" stroke="#A65D2E" stroke-width="3"/>
+    <path d="M200 110 l18 90 l-18 90 l-18 -90 Z" fill="#B87333" stroke="none"/>
+    <path d="M200 110 l18 90 h-18 Z" fill="#A65D2E" stroke="none"/>
+    <path d="M110 200 h180 M200 110 v180" stroke="#A65D2E" stroke-width="1.5"/>
+    <text x="200" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#3A2A1E" stroke="none">N</text>
+    <circle cx="200" cy="200" r="8" fill="#3A2A1E" stroke="none"/></g></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Wooden beaded bracelet"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#9C6B3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 90 C 120 90, 80 160, 90 240 C 100 310, 300 310, 310 240 C 320 160, 280 90, 200 90 Z" stroke="#6E4626" stroke-width="6"/>
+    <circle cx="200" cy="100" r="16" fill="#E7CEA9"/><circle cx="150" cy="115" r="16" fill="#E7CEA9"/>
+    <circle cx="112" cy="155" r="16" fill="#E7CEA9"/><circle cx="100" cy="210" r="16" fill="#E7CEA9"/>
+    <circle cx="112" cy="265" r="16" fill="#E7CEA9"/><circle cx="150" cy="300" r="16" fill="#E7CEA9"/>
+    <circle cx="200" cy="315" r="16" fill="#E7CEA9"/><circle cx="250" cy="300" r="16" fill="#E7CEA9"/>
+    <circle cx="288" cy="265" r="16" fill="#E7CEA9"/><circle cx="300" cy="210" r="16" fill="#E7CEA9"/>
+    <circle cx="288" cy="155" r="16" fill="#E7CEA9"/><circle cx="250" cy="115" r="16" fill="#E7CEA9"/></g></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="silver25 anniversary gift illustration"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#C0C0C0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M100 180 L140 110 h120 l40 70 Z" fill="#EEF2F5" stroke-width="7"/>
+    <path d="M100 180 h200 v130 q-100 24 -200 0 Z" fill="#EEF2F5" stroke-width="8"/>
+    <path d="M100 200 h200 M200 200 v110" stroke="#4C5560" stroke-width="4"/>
+    <circle cx="150" cy="255" r="20" fill="#FFFFFF" stroke="#4C5560" stroke-width="3"/>
+    <rect x="222" y="238" width="44" height="38" rx="3" fill="#FFFFFF" stroke="#4C5560" stroke-width="3"/>
+    <text x="200" y="160" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#39424C" stroke="none">25</text></g></svg>

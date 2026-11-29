@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts4 } from '../../data/gifts4';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(4)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts4.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 4th wedding anniversary?', a: 'In the United States the traditional fourth-anniversary gifts are fruit and flowers, with linen also widely listed as a traditional material. Appliances are the modern alternative, and topaz and geraniums are also associated with the year. Linen is the more lasting choice, with gifts ranging from table linens to personalised keepsakes.' },
+  { q: 'Why is linen associated with four years of marriage?', a: 'Linen is woven from flax, a strong fibre that starts crisp and grows softer with every wash and every year of use. That is a natural emblem for a marriage in its fourth year: established, dependable and becoming more comfortable and beautiful as time passes.' },
+  { q: 'Can I give both linen and flowers for the fourth anniversary?', a: 'Yes. Many couples combine the traditional and modern lists — a linen table runner paired with a bouquet, or embroidered napkins alongside a new appliance. Mixing materials is a thoughtful way to mark the year without limiting yourself to one idea.' },
+  { q: 'How do I choose good quality linen?', a: 'Look for European flax, a stated fabric weight in GSM and a tight, even weave. Natural slubs are normal. Stonewashed linen feels soft immediately, while unwashed linen starts crisp and softens with use. OEKO-TEX certification indicates the fabric has been tested for harmful substances.' },
+  { q: 'What is a good budget for a 4th anniversary gift?', a: 'There is no fixed rule. Meaningful linen gifts start around $15 for a handkerchief set or tea towels and rise to $150 or more for quality bedding, a large throw or a personalised album. Thought and personalisation usually matter more than the amount spent.' },
+  { q: 'How should I wash and care for linen?', a: 'Wash in cold or warm water on a gentle cycle and avoid high dryer heat, which can shrink the fabric and weaken fibres. Line dry where possible and store linen loosely rather than under pressure. Wrinkling is natural to linen and is part of its relaxed charm, so there is no need to iron it perfectly.' },
+];
+---
+
+<BaseLayout
+  title="4th Anniversary Gifts: 18 Linen Gift Ideas (2026 Guide)"
+  description="Celebrate four years with 18 linen anniversary gifts — table linens, soft furnishings, accessories and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '4th Anniversary Gifts: 18 Linen Gift Ideas',
+      description: 'A complete guide to the fourth linen anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 linen anniversary gifts', numberOfItems: gifts4.length,
+      itemListElement: gifts4.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The linen anniversary · year four</p>
+      <h1>Four years, softened by time.</h1>
+      <p class="lead">Linen is a traditional gift for a fourth wedding anniversary — cool, breathable and made softer by every wash. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What four years means</p>
+      <h2>Why linen fits the fourth anniversary</h2>
+      <p>Four years is the year of easy rituals. The novelty has settled into a rhythm, and the home you share now has its own table habits, favourite corners and small weekly ceremonies. Linen suits this stage beautifully. Woven from the flax plant, it begins crisp and slightly formal, then softens and relaxes with every wash until it feels entirely your own. Few materials improve so visibly through ordinary use.</p>
+      <p>Traditions vary by country: fruit and flowers are the classic fourth-anniversary gift in the United States, with linen also listed as a traditional choice; appliances are the modern alternative. Topaz and geraniums are also associated with the year. This guide focuses on linen for its range — from a table runner used at every dinner to a personalised throw that grows softer with each passing season.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 linen anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts4.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts4.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right linen gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best fourth-anniversary gift fits a life already in progress. A couple who eats together every night will use a linen runner and napkins constantly; someone who loves slow mornings will appreciate a soft linen robe or towel set. Match the object to a real habit and it becomes part of the routine rather than a shelf ornament.</p>
+      <h3>Understand linen quality</h3>
+      <p>Look for European flax and a clear weight in GSM: around 140–180 for light scarves and handkerchiefs, 200–260 for table linens and bedding. Slubs and slight irregularities are natural features of linen, not faults. Stonewashed linen arrives soft and relaxed; unwashed linen feels crisp and will soften over time. OEKO-TEX certification is a useful sign that the fabric was tested against harmful substances.</p>
+      <h3>Weave and finish matter</h3>
+      <p>Plain weave is cool and breathable, herringbone adds subtle texture, and a loose open weave drapes beautifully for throws and scarves. A well-hemmed edge and even stitching say more about quality than a decorative label. Preshrunk fabric avoids unwelcome surprises after the first wash, which is worth checking on anything sized to fit a table or a bed.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Embroidery survives laundering far better than printing, so choose stitched initials, a wedding date or a short private message for napkins, handkerchiefs and towels. Ask for a digital proof, check every letter, and keep the wording short. On a photo album or journal, a stitched monogram on the cover is a quiet detail that lasts for decades.</p>
+      <h3>Let it wrinkle</h3>
+      <p>Linen creases easily, and that relaxed wrinkling is part of its character rather than a defect. Wash in cold or warm water, line dry where possible and skip high dryer heat, which can weaken the fibres and shrink the fabric. Store it loosely rather than compressing it. With simple care, linen grows softer and more beautiful every year.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>4th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/3rd/" class="card year-card"><div class="num">3<span class="serif" style="font-size:1.1rem;vertical-align:top">rd</span></div><div class="alias">Leather anniversary</div></a>
+        <a href="/anniversaries/5th/" class="card year-card"><div class="num">5<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Wood anniversary</div></a>
+        <a href="/materials/linen/" class="card year-card"><div class="alias">All linen gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

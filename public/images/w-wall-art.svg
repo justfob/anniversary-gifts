@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Personalised wooden wall sign"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#9C6B3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="60" y="110" width="280" height="180" rx="6" fill="#E7CEA9" stroke-width="12"/>
+    <path d="M64 157 q68 -8 136 0 t136 0 M64 208.60000000000002 q81.6 8 163.2 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/>
+    <text x="200" y="200" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="#3A2A1E" stroke="none">5</text>
+    <text x="200" y="240" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#6E4626" stroke="none">YEARS</text>
+    <path d="M110 262 h180" stroke="#6E4626" stroke-width="2"/></g></svg>

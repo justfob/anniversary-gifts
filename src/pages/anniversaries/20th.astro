@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts20 } from '../../data/gifts20';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(20)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts20.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 20th wedding anniversary?', a: 'China is the traditional twentieth-anniversary gift in both the United States and the United Kingdom, with platinum listed as the modern alternative in many lists. Emeralds and astilbes are also associated with the year. China is the more versatile choice, with gifts from tableware to jewellery and keepsakes.' },
+  { q: 'Why is china associated with twenty years of marriage?', a: 'Fine china has graced the tables of celebration for generations and is often treasured and passed down. Delicate yet surprisingly strong, it stands for a marriage that is beautiful, worth caring for and built to outlast the day.' },
+  { q: 'Can I give both china and platinum for the twentieth anniversary?', a: 'Yes. Many couples combine the traditional and modern lists — a china dinner service paired with platinum jewellery, or a china vase beside a platinum keepsake. Mixing the two is a thoughtful way to honour both materials.' },
+  { q: 'What is the difference between bone china and fine porcelain?', a: 'Bone china contains bone ash, which gives it a warm ivory tone, translucency and excellent strength for its thinness. Fine porcelain is made from kaolin and feldspar, firing to a cool white, uniform finish. Both are durable; the choice is mostly about warmth, weight and the pattern you love.' },
+  { q: 'What is a good budget for a 20th anniversary gift?', a: 'There is no fixed rule. Meaningful china gifts start around $20 for a mug, ornament or small piece and rise to $200 or more for a dinner service, a statement vase or a hand-painted personalised item. Thought and personalisation usually matter more than the amount spent.' },
+  { q: 'How should I care for fine china?', a: 'Hand-wash pieces with gold or platinum detail in warm soapy water, and avoid the microwave and dishwasher for anything with metal decoration. Prevent sudden temperature changes, use gentle cleaners and store pieces with soft separators so edges do not chip.' },
+];
+---
+
+<BaseLayout
+  title="20th Anniversary Gifts: 18 China Gift Ideas (2026 Guide)"
+  description="Celebrate twenty years with 18 china anniversary gifts — fine tableware, vases, keepsakes, jewellery and personalised pieces. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '20th Anniversary Gifts: 18 China Gift Ideas',
+      description: 'A complete guide to the twentieth china anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 china anniversary gifts', numberOfItems: gifts20.length,
+      itemListElement: gifts20.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The china anniversary · year twenty</p>
+      <h1>Twenty years, treasured and passed down.</h1>
+      <p class="lead">China is the traditional gift for a twentieth wedding anniversary — fine, treasured and made to be part of a family story. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What twenty years means</p>
+      <h2>Why china fits the twentieth anniversary</h2>
+      <p>Twenty years is a genuine milestone. Two decades of shared meals and celebrations have built a home whose rituals are worth honouring, and fine china has graced the table for many of them. Delicate, beautiful and often passed between generations, it stands for a marriage that is both treasured now and meant to last well beyond the day.</p>
+      <p>China is the traditional twentieth-anniversary material, with platinum listed as the modern alternative in many lists. Emeralds and astilbes are also associated with the year. This guide focuses on china for its range — from a dinner service and a teapot to china jewellery and keepsakes that can be marked with the date.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 china anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts20.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts20.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right china gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best twentieth-anniversary gift fits a life already in progress. A couple who entertains will use a china serving set for years; someone who loves a quiet ritual will appreciate a fine teapot and cups. Match the piece to a real habit and it becomes part of the routine rather than a display cabinet.</p>
+      <h3>Know your china</h3>
+      <p>Bone china contains bone ash, giving it warmth, translucency and surprising strength. Fine porcelain is slightly cooler and more uniform, while earthenware is heavier and more casual. Check the pattern and care instructions: hand-painted designs are individual, while transfers are uniform. Confirm whether a piece is dishwasher, oven and microwave safe.</p>
+      <h3>Pattern and scale matter</h3>
+      <p>Choose a pattern that fits what the recipient already owns or a design distinctive enough to start a new collection. Consider how the piece will be used — a subtle rim suits everyday layering, while an elaborate centrepiece belongs on special occasions. Check that plates and cups are a practical size for the way they eat and drink.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>A hand-painted date on the base of a vase, a monogram on a plate or a custom backstamp turns china into a personal gift. Because pieces are fired, request a proof and a photo of the finished item. Keep any inscription short — twenty years, a wedding date or two initials is plenty.</p>
+      <h3>Care and longevity</h3>
+      <p>Hand-wash fine china with gold or platinum detail and avoid the microwave for anything with metal decoration. Use gentle detergents, avoid sudden temperature changes and store pieces with soft separators so rims do not chip. With care, china stays beautiful and can be handed down as a family heirloom.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>20th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/19th/" class="card year-card"><div class="num">19<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Bronze anniversary</div></a>
+        <a href="/anniversaries/21st/" class="card year-card"><div class="num">21<span class="serif" style="font-size:1.1rem;vertical-align:top">st</span></div><div class="alias">Brass anniversary</div></a>
+        <a href="/materials/china/" class="card year-card"><div class="alias">All china gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

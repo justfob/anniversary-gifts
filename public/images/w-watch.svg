@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Engraved wooden watch"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#9C6B3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="170" y="40" width="60" height="90" rx="10" fill="#E7CEA9"/>
+    <rect x="170" y="270" width="60" height="90" rx="10" fill="#E7CEA9"/>
+    <path d="M172 63.5 q14 -8 28 0 t28 0 M172 89.30000000000001 q16.8 8 33.6 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/><path d="M172 293.5 q14 -8 28 0 t28 0 M172 319.3 q16.8 8 33.6 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/>
+    <circle cx="200" cy="200" r="82" fill="#E7CEA9" stroke-width="8"/>
+    <circle cx="200" cy="200" r="66" fill="#FFFFFF" stroke="#6E4626" stroke-width="3"/>
+    <path d="M200 200 v-38 M200 200 l28 20" stroke="#3A2A1E" stroke-width="4"/>
+    <circle cx="200" cy="200" r="5" fill="#6E4626" stroke="none"/>
+    <text x="200" y="166" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#6E4626" stroke="none">5</text></g></svg>

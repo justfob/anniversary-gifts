@@ -1,0 +1,15 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const FILE = new URL('../src/data/gifts7.ts', import.meta.url);
+let src = readFileSync(FILE, 'utf8');
+const id = 'copper-mug';
+const start = src.indexOf(`id: '${id}',`);
+const next = src.indexOf('\n  {', start);
+const end = next === -1 ? src.length : next;
+let block = src.slice(start, end);
+block = block.replace(/productUrl: '[^']*',/, `productUrl: 'https://shop.com/products/8760100258026/8-piece-hammered-moscow-mule-copper-mugs-stainless-steel-set?variantId=46308217290986',`);
+block = block.replace(/retailer: '[^']*',/, `retailer: 'SHOP.COM',`);
+block = block.replace(/productTitle: '[^']*',/, `productTitle: 'Hammered Moscow Mule Copper Mug Set',`);
+block = block.replace(/priceRange: '[^']*',/, `priceRange: '$30 – $60',`);
+src = src.slice(0, start) + block + src.slice(end);
+writeFileSync(FILE, src, 'utf8');
+console.log('Balanced final distribution.');

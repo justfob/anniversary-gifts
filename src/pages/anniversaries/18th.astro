@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts18 } from '../../data/gifts18';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(18)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts18.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for an 18th wedding anniversary?', a: 'Porcelain is the traditional eighteenth-anniversary gift, with crystal listed as a modern alternative in some lists. Tourmaline and gold roses are also associated with the year. Porcelain is the more versatile choice, with gifts ranging from everyday tableware to jewellery and keepsakes.' },
+  { q: 'Why is porcelain associated with eighteen years of marriage?', a: 'Porcelain is fired at high heat into a finish that is beautiful, delicate-looking and surprisingly strong. It suggests a marriage in its eighteenth year: tender, luminous and resilient, made lasting through care and time.' },
+  { q: 'What is the difference between porcelain, bone china and stoneware?', a: 'Porcelain is fired hot, dense and slightly translucent. Bone china adds bone ash for extra warmth and translucency and is strong despite its delicacy. Stoneware fires cooler, is heavier and more casual, and suits everyday use. Check the material and care instructions before buying.' },
+  { q: 'Is porcelain safe for everyday use?', a: 'Most modern porcelain is food-safe and durable enough for daily use, but check that glazes are lead-free and cadmium-free and that metallic rims are not microwave-safe. Handmade pieces and anything with gold detail are best hand-washed and kept away from sudden temperature changes.' },
+  { q: 'What is a good budget for an 18th anniversary gift?', a: 'There is no fixed rule. Thoughtful porcelain gifts start around $18 for an ornament or mug and rise to $200 or more for a quality dinner service, a statement vase or a personalised piece. Thought and personalisation usually matter more than the amount spent.' },
+  { q: 'How should I care for a porcelain gift?', a: 'Hand-wash handmade or gold-decorated pieces in warm soapy water and avoid the microwave and dishwasher for anything with metal detail. Prevent sudden temperature changes that can cause cracking, and store pieces so rims do not knock together.' },
+];
+---
+
+<BaseLayout
+  title="18th Anniversary Gifts: 18 Porcelain Gift Ideas (2026 Guide)"
+  description="Celebrate eighteen years with 18 porcelain anniversary gifts — tableware, vases, jewellery, home pieces and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '18th Anniversary Gifts: 18 Porcelain Gift Ideas',
+      description: 'A complete guide to the eighteenth porcelain anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 porcelain anniversary gifts', numberOfItems: gifts18.length,
+      itemListElement: gifts18.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The porcelain anniversary · year eighteen</p>
+      <h1>Eighteen years, fired to a luminous finish.</h1>
+      <p class="lead">Porcelain is the traditional gift for an eighteenth wedding anniversary — delicate to look at, remarkably strong in practice. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What eighteen years means</p>
+      <h2>Why porcelain fits the eighteenth anniversary</h2>
+      <p>Eighteen years is a milestone of quiet confidence. A couple has learned that tenderness and strength are not opposites but companions — that the things which last are often those handled with care. Porcelain tells that story beautifully. Fired at high temperature into a luminous, almost translucent finish, it looks fragile yet stands up to decades of daily use when treated well.</p>
+      <p>Porcelain is the traditional eighteenth-anniversary material, with crystal listed as a modern alternative in some lists; tourmaline and gold roses are also associated with the year. This guide focuses on porcelain for its range — from a dinner service and a vase to porcelain jewellery and a personalised ornament marked with the date.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 porcelain anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts18.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts18.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right porcelain gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best eighteenth-anniversary gift fits a life already in progress. A partner who cooks and hosts will use porcelain bowls and plates constantly; someone who loves small beautiful objects will treasure a pendant or figurine. Match the piece to a real habit and it becomes part of daily life.</p>
+      <h3>Know your ceramic</h3>
+      <p>Porcelain is fired at the highest temperature, making it dense, pale, strong and often slightly translucent. Bone china adds bone ash for warmth and translucency, while stoneware is heavier and more casual. Check whether a piece is oven, microwave and dishwasher safe, since handmade and metallic-decorated items often are not.</p>
+      <h3>Glaze and finish matter</h3>
+      <p>A smooth, even glaze with a clean foot ring signals good workmanship. Hand-painted designs carry slight variation that makes each piece unique; transferred prints are more uniform. Look for food-safe, lead-free and cadmium-free glazes on anything that will hold food or drink, and ask the maker if the listing is unclear.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Hand-painted initials, an impressed date or a custom motif make porcelain personal. Because each piece is fired, request a photograph of the finished item before it ships and confirm that the lettering will be legible at the chosen size. Short text — eighteen years, a wedding date or two initials — reads best.</p>
+      <h3>Care and longevity</h3>
+      <p>Hand-wash handmade and gold-rimmed porcelain even when a piece is labelled dishwasher-safe, and avoid sudden temperature changes that cause thermal shock. Use gentle cleaners on decorated surfaces. With care, porcelain keeps its luminous finish and can become a treasured heirloom.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>18th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/17th/" class="card year-card"><div class="num">17<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Furniture anniversary</div></a>
+        <a href="/anniversaries/19th/" class="card year-card"><div class="num">19<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Bronze anniversary</div></a>
+        <a href="/materials/porcelain/" class="card year-card"><div class="alias">All porcelain gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

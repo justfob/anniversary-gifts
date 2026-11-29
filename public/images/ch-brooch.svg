@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="china anniversary gift illustration"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#94AEBE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="200" cy="200" r="88" fill="#E5EDF3" stroke-width="8"/>
+    <circle cx="200" cy="200" r="70" fill="#FFFFFF" stroke="#5E7889" stroke-width="3"/>
+    <circle cx="200" cy="200" r="52" fill="#E5EDF3" stroke="#5E7889" stroke-width="2"/>
+    <path d="M200 130 v-24 M200 270 v24 M130 200 h-24 M270 200 h24" stroke="#5E7889" stroke-width="4"/>
+    <text x="200" y="222" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#334A59" stroke="none">20</text></g></svg>

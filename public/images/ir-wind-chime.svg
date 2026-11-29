@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="iron anniversary gift illustration"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#6E767D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M100 70 h200" stroke="#414A50" stroke-width="7"/>
+    <path d="M140 70 v25 M200 70 v25 M260 70 v25" stroke="#414A50" stroke-width="3"/>
+    <rect x="124" y="95" width="32" height="150" rx="5" fill="#CCD3D9"/>
+    <rect x="184" y="95" width="32" height="200" rx="5" fill="#CCD3D9"/>
+    <rect x="244" y="95" width="32" height="125" rx="5" fill="#CCD3D9"/>
+    <text x="200" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#2B3238" stroke="none">6</text><circle cx="200" cy="335" r="28" fill="#CCD3D9" stroke="#414A50" stroke-width="4"/><text x="200" y="345" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#2B3238" stroke="none">6</text></g></svg>

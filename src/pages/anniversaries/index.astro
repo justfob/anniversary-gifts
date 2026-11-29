@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { anniversaries } from '../../data/years';
+---
+
+<BaseLayout
+  title="All Wedding Anniversaries by Year (1st–60th)"
+  description="Browse every wedding anniversary from the 1st to the 60th, with traditional and modern gift materials, gemstones and meanings."
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Wedding Anniversaries by Year',
+    numberOfItems: anniversaries.length,
+  }}
+>
+  <section class="section-tight">
+    <div class="container">
+      <a href="/" class="back-link">← Home</a>
+      <p class="eyebrow">The complete list</p>
+      <h1>Wedding anniversaries by year</h1>
+      <p class="lead narrow">Each anniversary has a traditional material, a modern alternative and, for many years, a gemstone and flower. Choose a year below to see its meaning and curated gift ideas.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="grid grid-4">
+        {anniversaries.map((a) => (
+          <a href={`/anniversaries/${a.slug}/`} class:list={['card', 'year-card', { featured: a.featured }]}>
+            <span class="swatch" style={`background:${a.color ?? '#B87333'}`}></span>
+            <div class="num">{a.year}<span class="serif" style="font-size:1.1rem;vertical-align:top">{a.ordinal.slice(String(a.year).length)}</span></div>
+            <div class="alias">{a.alias}</div>
+            <div class="material">{a.traditional.join(' · ')}</div>
+            {a.gemstone && <div class="material muted">{a.gemstone}</div>}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

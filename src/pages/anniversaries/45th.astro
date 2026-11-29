@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts45 } from '../../data/gifts45';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(45)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts45.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 45th wedding anniversary?', a: 'Sapphire, paired with the hippophae flower, is both the traditional and modern forty-fifth-anniversary gift. Sapphire has long symbolized wisdom, loyalty and fidelity, making it a natural choice for a milestone of such length.' },
+  { q: 'Why is sapphire associated with forty-five years of marriage?', a: 'Sapphire has symbolized wisdom and fidelity for centuries, and its steady deep blue has been likened to a flame that never flickers. It is a fitting emblem for a marriage that has kept its colour and commitment through forty-five years.' },
+  { q: 'Is a lab-created sapphire a meaningful gift?', a: 'Yes. Lab-created sapphires have the same physical and optical properties as natural stones, often with fewer sourcing concerns and a lower cost. Many couples prefer them for ethical reasons, and the sentiment is carried by the gift and its meaning rather than the stone’s origin.' },
+  { q: 'How durable is sapphire for everyday jewellery?', a: 'Sapphire is corundum and rates nine on the Mohs hardness scale, second only to diamond. It stands up well to daily wear, though a hard blow can still chip it. A bezel setting offers extra protection for rings worn constantly.' },
+  { q: 'What is a good budget for a 45th anniversary gift?', a: 'There is no fixed rule. Sapphire-toned keepsakes and home pieces start around $20, while genuine gemstone jewellery often runs from $100 to several hundred dollars. Meaning and personalisation usually matter more than the amount spent.' },
+  { q: 'How should I care for sapphire jewellery?', a: 'Clean with mild soap, warm water and a soft brush, then dry with a lint-free cloth. Avoid ultrasonic cleaners on treated stones and store sapphire separately from softer jewellery. Wipe sapphire-toned glass and enamel with a soft damp cloth.' },
+];
+---
+
+<BaseLayout
+  title="45th Anniversary Gifts: 18 Sapphire Gift Ideas (2026 Guide)"
+  description="Celebrate forty-five years with 18 sapphire anniversary gifts — jewellery, home pieces, keepsakes and blue-toned designs. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '45th Anniversary Gifts: 18 Sapphire Gift Ideas',
+      description: 'A complete guide to the forty-fifth sapphire anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 sapphire anniversary gifts', numberOfItems: gifts45.length,
+      itemListElement: gifts45.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The sapphire anniversary · year forty-five</p>
+      <h1>Forty-five years, a blue flame.</h1>
+      <p class="lead">Sapphire is the traditional gift for a forty-fifth wedding anniversary — a stone long associated with wisdom, loyalty and fidelity. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What forty-five years means</p>
+      <h2>Why sapphire fits the forty-fifth anniversary</h2>
+      <p>Forty-five years is a milestone of deep, steady loyalty. The flash of early romance has become something cooler and more enduring — a devotion that has held its colour through every season. Sapphire has symbolized wisdom and fidelity for centuries, and its deep blue has been called a flame that does not flicker. It is an apt emblem for a marriage of such length and depth.</p>
+      <p>Sapphire, paired with the hippophae flower, is both the traditional and modern forty-fifth-anniversary material. This guide focuses on sapphire for its range — from fine gemstone jewellery and sapphire-toned glass to keepsakes marked with the date — with an eye to both genuine stones and ethical lab-created options.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 sapphire anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts45.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts45.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right sapphire gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best forty-fifth-anniversary gift fits a life already in progress. A partner who wears jewellery daily will treasure a pendant that catches the light; someone who loves a calm home will place a sapphire-tone vase where it can be admired. Match the piece to a real habit and it becomes part of the routine.</p>
+      <h3>Know your sapphire</h3>
+      <p>Sapphire is corundum, nine on the Mohs hardness scale and second only to diamond for everyday durability. Blue sapphires range from deep royal blue to lighter ceylon tones; lab-created sapphires have the same physical properties at a lower cost and with fewer sourcing concerns. Ask whether a stone is natural or created, and whether it has been treated.</p>
+      <h3>Setting and colour matter</h3>
+      <p>Prong settings let light into a stone and suit classic pendants and rings; bezel settings protect the edges and suit an active life. For home pieces, sapphire-toned glass and enamel give the colour without the cost. Pair deep blue with white gold, silver or cool neutrals for a refined look.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>An engraved reverse on a pendant, a printed date on a keepsake or a small inscription on a plaque makes a sapphire gift personal. Request a proof and keep the wording short — forty-five years, a wedding date or two initials says enough. Confirm the maker can engrave the exact piece you have chosen.</p>
+      <h3>Care and longevity</h3>
+      <p>Clean sapphire jewellery with mild soap, warm water and a soft brush, and avoid ultrasonic cleaners on treated stones. Store pieces separately so harder gems do not scratch other jewellery. Wipe sapphire-toned glass and enamel with a soft damp cloth. With simple care, sapphire keeps its brilliance for generations.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>45th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/44th/" class="card year-card"><div class="num">44<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Jet anniversary</div></a>
+        <a href="/anniversaries/46th/" class="card year-card"><div class="num">46<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Linen anniversary</div></a>
+        <a href="/materials/sapphire/" class="card year-card"><div class="alias">All sapphire gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

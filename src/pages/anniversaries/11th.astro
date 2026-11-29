@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts11 } from '../../data/gifts11';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(11)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts11.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for an 11th wedding anniversary?', a: 'Steel is the traditional eleventh-anniversary gift in both the United States and the United Kingdom. Modern lists suggest fashion jewellery, and turquoise and tulips are also associated with the year. Steel offers durable gifts that suit everyday use.' },
+  { q: 'Why is steel associated with eleven years of marriage?', a: 'Steel is formed under intense heat and pressure and emerges harder and more reliable. It symbolises a relationship that has been tested by time and grown stronger — steadfast, protective and unbroken after eleven years together.' },
+  { q: 'Will stainless steel rust or tarnish?', a: 'Stainless steel is highly resistant to rust and tarnish because of its chromium content. It can still develop surface scratches or water spots, and low-grade plated items may wear through. Choose a reputable stainless product for the best long-term appearance.' },
+  { q: 'Is stainless steel good for sensitive skin?', a: 'Stainless steel is a popular choice for sensitive skin, especially grades labelled 316 or nickel-free. It is non-reactive for most people and does not cause the green discoloration sometimes associated with copper or brass.' },
+  { q: 'What is a good budget for an 11th anniversary gift?', a: 'There is no fixed rule. Thoughtful steel gifts start around $15 for a bookmark or keychain and rise to $200 or more for a quality watch or a personalised piece. Meaning and personalisation usually matter more than the amount spent.' },
+  { q: 'How do I engrave a steel gift?', a: 'Laser engraving is the most common and durable method, producing a crisp permanent mark. Deep etching gives a subtle tone-on-tone effect, while a filled engraving reads more clearly. Provide short, specific text, request a proof and confirm the maker can engrave the exact item you have chosen.' },
+];
+---
+
+<BaseLayout
+  title="11th Anniversary Gifts: 18 Steel Gift Ideas (2026 Guide)"
+  description="Celebrate eleven years with 18 steel anniversary gifts — jewellery, home décor, kitchen pieces and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '11th Anniversary Gifts: 18 Steel Gift Ideas',
+      description: 'A complete guide to the eleventh steel anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 steel anniversary gifts', numberOfItems: gifts11.length,
+      itemListElement: gifts11.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The steel anniversary · year eleven</p>
+      <h1>Eleven years, forged and unshaken.</h1>
+      <p class="lead">Steel is the traditional gift for an eleventh wedding anniversary — forged under pressure and stronger for it. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What eleven years means</p>
+      <h2>Why steel fits the eleventh anniversary</h2>
+      <p>Eleven years is the quiet strength years. The excitement of the first decade has settled into something steadier: a partnership that has been tested and held. Steel is made in much the same way — formed under intense heat and pressure, then tempered until it is harder and more reliable than before. It is an apt emblem for weathering life together and coming out stronger.</p>
+      <p>Traditions are fairly consistent: steel is the traditional eleventh-anniversary material in both the US and the UK, while modern lists suggest fashion jewellery. Turquoise and tulips are also associated with the year. This guide focuses on steel for its durability and range, from everyday watches and cuffs to engraved plaques and barware.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 steel anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts11.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts11.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right steel gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best eleventh-anniversary gift fits a life already in progress. A partner who wears the same watch every day will value a steel upgrade; someone who keeps a tidy desk will use a letter opener or engraved tray. Match the object to a real routine and it will be appreciated long after the occasion.</p>
+      <h3>Know your steel</h3>
+      <p>Stainless steel is alloyed with chromium and often nickel, which gives it corrosion resistance and a bright finish. Grades 304 and 316 are common in jewellery and kitchenware, with 316 offering slightly better resistance to salt and sweat. For everyday wear and food contact, look for stainless steel rather than plated base metal.</p>
+      <h3>Weight and finish</h3>
+      <p>Steel is dense and feels substantial — part of its quality, but worth considering for large pieces and jewellery. Brushed finishes hide fingerprints and fine scratches, while mirror-polished steel looks sharp but shows marks. If the recipient dislikes heavy accessories, choose a slimmer cuff or a lightweight pendant.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Laser engraving is crisp and permanent on steel and suits dates, initials, coordinates or a short phrase. Etching on a polished surface gives a subtle contrast; a dark-filled engraving reads more clearly. Always request a proof before the maker engraves, and keep the wording short and specific.</p>
+      <h3>Care and longevity</h3>
+      <p>Stainless steel is easy to maintain: wipe with a soft cloth and wash with mild soap when needed. Avoid harsh abrasives that can dull a brushed finish. Keep steel jewellery separate from softer metals to prevent scratches, and hand-wash barware to preserve its appearance for years.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>11th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/10th/" class="card year-card"><div class="num">10<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Tin anniversary</div></a>
+        <a href="/anniversaries/12th/" class="card year-card"><div class="num">12<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Silk anniversary</div></a>
+        <a href="/materials/steel/" class="card year-card"><div class="alias">All steel gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

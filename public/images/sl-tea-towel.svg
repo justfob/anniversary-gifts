@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="silk anniversary gift illustration"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#C9A96B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M110 110 h180 v190 q-90 20 -180 0 Z" fill="#F5EBD7" stroke-width="7"/>
+    <path d="M110 150 h180" stroke="#8E6E3C" stroke-width="4"/>
+    <path d="M110 176 h180" stroke="#8E6E3C" stroke-width="2" opacity="0.6"/>
+    <path d="M140 200 v45 M170 200 v45 M200 200 v45 M230 200 v45 M260 200 v45" stroke="#8E6E3C" stroke-width="2" opacity="0.4"/>
+    <text x="200" y="275" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#5A4526" stroke="none">12</text></g></svg>

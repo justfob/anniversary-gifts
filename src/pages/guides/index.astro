@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const guides = [
+  { title: '1st Anniversary Gifts: 18 Paper Ideas', desc: 'Our complete paper anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/1st/', tag: 'Featured' },
+  { title: '2nd Anniversary Gifts: 18 Cotton Ideas', desc: 'Our complete cotton anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/2nd/', tag: 'Featured' },
+  { title: '3rd Anniversary Gifts: 18 Leather Ideas', desc: 'Our complete leather anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/3rd/', tag: 'Featured' },
+  { title: '4th Anniversary Gifts: 18 Linen Ideas', desc: 'Our complete linen anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/4th/', tag: 'Featured' },
+  { title: '5th Anniversary Gifts: 18 Wood Ideas', desc: 'Our complete wood anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/5th/', tag: 'Featured' },
+  { title: '6th Anniversary Gifts: 18 Iron Ideas', desc: 'Our complete iron anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/6th/', tag: 'Featured' },
+  { title: '7th Anniversary Gifts: 18 Copper Ideas', desc: 'Our complete copper anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/7th/', tag: 'Featured' },
+  { title: '8th Anniversary Gifts: 18 Bronze Ideas', desc: 'Our complete bronze anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/8th/', tag: 'Featured' },
+  { title: '9th Anniversary Gifts: 18 Pottery Ideas', desc: 'Our complete pottery anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/9th/', tag: 'Featured' },
+  { title: '10th Anniversary Gifts: 18 Aluminum Ideas', desc: 'Our complete aluminum anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/10th/', tag: 'Featured' },
+  { title: '11th Anniversary Gifts: 18 Steel Ideas', desc: 'Our complete steel anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/11th/', tag: 'Featured' },
+  { title: '12th Anniversary Gifts: 18 Silk Ideas', desc: 'Our complete silk anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/12th/', tag: 'Featured' },
+  { title: '13th Anniversary Gifts: 18 Lace Ideas', desc: 'Our complete lace anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/13th/', tag: 'Featured' },
+  { title: '14th Anniversary Gifts: 18 Ivory Ideas', desc: 'Our complete ivory anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/14th/', tag: 'Featured' },
+  { title: '15th Anniversary Gifts: 18 Crystal Ideas', desc: 'Our complete crystal anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/15th/', tag: 'Featured' },
+  { title: '16th Anniversary Gifts: 18 Wax Ideas', desc: 'Our complete wax anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/16th/', tag: 'Featured' },
+  { title: '17th Anniversary Gifts: 18 Furniture Ideas', desc: 'Our complete furniture anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/17th/', tag: 'Featured' },
+  { title: '18th Anniversary Gifts: 18 Porcelain Ideas', desc: 'Our complete porcelain anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/18th/', tag: 'Featured' },
+  { title: '19th Anniversary Gifts: 18 Bronze Ideas', desc: 'Our complete bronze anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/19th/', tag: 'Featured' },
+  { title: '20th Anniversary Gifts: 18 China Ideas', desc: 'Our complete china anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/20th/', tag: 'Featured' },
+  { title: '21st Anniversary Gifts: 18 Brass Ideas', desc: 'Our complete brass anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/21st/', tag: 'Featured' },
+  { title: '22nd Anniversary Gifts: 18 Copper Ideas', desc: 'Our complete copper anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/22nd/', tag: 'Featured' },
+  { title: '25th Anniversary Gifts: 18 Silver Ideas', desc: 'Our complete silver anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/25th/', tag: 'Featured' },
+  { title: '35th Anniversary Gifts: 18 Coral Ideas', desc: 'Our complete coral anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/35th/', tag: 'Featured' },
+  { title: '45th Anniversary Gifts: 18 Sapphire Ideas', desc: 'Our complete sapphire anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/45th/', tag: 'Featured' },
+  { title: '55th Anniversary Gifts: 18 Gold Ideas', desc: 'Our complete gold anniversary guide with 18 detailed picks, a buying guide and FAQs.', href: '/anniversaries/55th/', tag: 'Featured' },
+  { title: 'How to choose an anniversary gift by material', desc: 'Understand what each traditional material symbolises and how to turn that meaning into a gift.', href: '/materials/', tag: 'Guide' },
+  { title: 'All 60 anniversaries at a glance', desc: 'A quick-reference list of traditional and modern materials for every milestone year.', href: '/anniversaries/', tag: 'Reference' },
+];
+---
+
+<BaseLayout
+  title="Anniversary Gift Guides & Buying Advice"
+  description="Practical guides to choosing wedding anniversary gifts by year, material, recipient and budget."
+>
+  <section class="section-tight">
+    <div class="container">
+      <a href="/" class="back-link">← Home</a>
+      <p class="eyebrow">Guides</p>
+      <h1>Gift guides & advice</h1>
+      <p class="lead narrow">Longer guides that explain the reasoning behind the gifts — not just what to buy, but why it works.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="grid grid-3">
+        {guides.map((g) => (
+          <a href={g.href} class="card">
+            <span class="badge">{g.tag}</span>
+            <h3 style="margin-top:14px">{g.title}</h3>
+            <p>{g.desc}</p>
+            <p class="copper" style="margin-top:18px;font-size:0.85rem;font-weight:600">Read guide →</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

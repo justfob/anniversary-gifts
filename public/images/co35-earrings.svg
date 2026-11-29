@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="coral anniversary gift illustration"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#E07A5F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="135" cy="90" r="12" fill="#FFFFFF" stroke="#A4503A" stroke-width="4"/>
+    <circle cx="265" cy="90" r="12" fill="#FFFFFF" stroke="#A4503A" stroke-width="4"/>
+    <path d="M135 102 v40 M265 102 v40" stroke="#A4503A" stroke-width="4"/>
+    <path d="M135 142 C 95 190, 105 250, 135 265 C 165 250, 175 190, 135 142 Z" fill="#F7DDD2" stroke-width="6"/>
+    <path d="M265 142 C 225 190, 235 250, 265 265 C 295 250, 305 190, 265 142 Z" fill="#F7DDD2" stroke-width="6"/>
+    <text x="135" y="232" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#5C2E21" stroke="none">35</text><text x="265" y="232" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#5C2E21" stroke="none">35</text></g></svg>

@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts25 } from '../../data/gifts25';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(25)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts25.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 25th wedding anniversary?', a: 'Silver is the traditional and modern gift for the twenty-fifth wedding anniversary. It is often called the silver jubilee and symbolises a quarter century of clarity, reflection and enduring care.' },
+  { q: 'Why is silver associated with twenty-five years of marriage?', a: 'Silver reflects light and grows more luminous with care. That makes it a natural emblem for a marriage after twenty-five years — established, polished by experience and still capable of shining.' },
+  { q: 'What is the difference between sterling silver and silver plate?', a: 'Sterling silver is 92.5 percent pure silver and is usually stamped 925. Silver plate is a base metal covered with a thin layer of silver. Sterling is more durable and valuable, while plated pieces can be a practical choice for larger decorative items.' },
+  { q: 'Will a silver gift tarnish?', a: 'Yes. Silver tarnishes naturally when exposed to air and certain chemicals. It is easy to clean with a soft cloth or silver polish, and regular use often slows the buildup of tarnish.' },
+  { q: 'Is silver a good gift for someone who does not wear jewellery?', a: 'Absolutely. Silver frames, trays, candlesticks, mirrors, decanters and keepsake boxes carry the same meaning without relying on jewellery. Choose an object that suits the recipients home and daily routines.' },
+  { q: 'What is a reasonable budget for a 25th anniversary gift?', a: 'There is no fixed amount. Thoughtful silver gifts start around $20 for coasters or a small keepsake and rise to $200 or more for sterling jewellery, a quality engraved piece or a substantial home object.' },
+];
+---
+
+<BaseLayout
+  title="25th Anniversary Gifts: 18 Silver Gift Ideas (2026 Guide)"
+  description="Celebrate twenty-five years with 18 silver anniversary gifts — jewellery, home pieces, keepsakes and barware. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '25th Anniversary Gifts: 18 Silver Gift Ideas',
+      description: 'A complete guide to the twenty-fifth silver anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 silver anniversary gifts', numberOfItems: gifts25.length,
+      itemListElement: gifts25.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The silver anniversary · year twenty-five</p>
+      <h1>Twenty-five years, reflected in silver.</h1>
+      <p class="lead">Silver is the traditional gift for a twenty-fifth wedding anniversary — bright, reflective and made more beautiful with care. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What twenty-five years means</p>
+      <h2>Why silver fits the twenty-fifth anniversary</h2>
+      <p>Twenty-five years is a silver jubilee: a quarter century of ordinary mornings, difficult seasons and shared celebrations. Silver is a fitting emblem because it reflects light rather than producing it. After decades together, many couples recognise the same quality in one another — steady, clear and quietly luminous.</p>
+      <p>Traditions list silver for both the traditional and modern twenty-fifth anniversary, with the silver jubilee name used in many countries. This guide focuses on silver objects that are useful as well as symbolic: jewellery, frames, mirrors, trays, keepsakes and barware that can be engraved or simply enjoyed for their finish.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 silver anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts25.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts25.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right silver gift</h2>
+      <h3>Start with the person, not the metal</h3>
+      <p>The best silver anniversary gift fits a life already in progress. A partner who wears jewellery daily will appreciate a simple pair of earrings or a bracelet; someone who hosts will use a tray, decanter or set of flutes for years. Match the object to a real habit and it becomes part of the routine.</p>
+      <h3>Know your silver</h3>
+      <p>Sterling silver is 92.5 percent silver mixed with another metal for strength, and it is marked 925. Silver plate is a base metal with a thin silver coating. Both can look beautiful, but sterling lasts longer, holds engraving better and is usually the better choice for jewellery.</p>
+      <h3>Check weight and finish</h3>
+      <p>Good silver has a reassuring weight and a smooth, even finish. Look at edges, joins and engraving before buying. A high-polish finish feels dressy but shows fingerprints; brushed or hammered surfaces hide everyday marks and suit pieces that will be used often.</p>
+      <h3>Keep personalization simple</h3>
+      <p>Engraving turns silver into a keepsake, but short messages usually age best. A date, initials or a few words are enough. Always request a proof, confirm the exact item can be engraved and check the maker's policy on personalised pieces before ordering.</p>
+      <h3>Care and longevity</h3>
+      <p>Silver tarnishes naturally when it reacts with sulphur in the air. A soft polishing cloth is enough for routine care, while a dedicated silver cleaner can restore pieces that have darkened. Store silver dry and separate from harsh chemicals, and it will stay bright for decades.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>25th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/24th/" class="card year-card"><div class="num">24<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Instruments anniversary</div></a>
+        <a href="/anniversaries/26th/" class="card year-card"><div class="num">26<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Wood anniversary</div></a>
+        <a href="/materials/silver/" class="card year-card"><div class="alias">All silver gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

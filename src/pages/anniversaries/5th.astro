@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts5 } from '../../data/gifts5';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(5)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts5.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 5th wedding anniversary?', a: 'Wood is the traditional fifth-anniversary gift in both the United States and the United Kingdom. The modern alternative is silverware, and some lists suggest rose quartz or daisies. Wood is the more versatile choice, with gifts ranging from jewellery and accessories to home décor and kitchen pieces.' },
+  { q: 'Why is wood associated with five years of marriage?', a: 'A tree grows a new ring every year, and after five years its roots are deep enough to withstand storms. Wood has come to symbolise strength, reliability and a home built from shared decisions. It is warm, living and unique — much like a marriage settling into its first durable decade.' },
+  { q: 'Can I give both wood and silverware for the fifth anniversary?', a: 'Yes. Many couples combine the two traditions: a wooden keepsake paired with a piece of quality silverware, or a wooden serving board presented with a new set of cutlery. Mixing the traditional and modern materials is a thoughtful way to honour both lists.' },
+  { q: 'Do wooden gifts need special care?', a: 'Wood is a natural material and appreciates a little attention. Keep it away from prolonged soaking and direct heat, wipe it clean with a soft cloth, and treat items that are handled often — such as boards, boxes and jewellery — with a food-safe oil or beeswax when they start to look dry.' },
+  { q: 'What is a good budget for a 5th anniversary gift?', a: 'There is no fixed rule. Meaningful wooden gifts start around $15 for a bookmark, coasters or a wine stopper, and rise to $150 or more for a personalised watch, a carved jewellery box or custom wall art. Thought and personalisation usually matter more than the price.' },
+  { q: 'Should I choose solid wood or a veneer?', a: 'Solid wood lasts longer, can be refinished and has a genuine grain that makes each piece unique. Veneer looks similar at first but is a thin surface layer over a core material. For objects that will be handled daily, solid wood is worth the extra cost; for a decorative piece, a well-made veneer can still be a good value.' },
+];
+---
+
+<BaseLayout
+  title="5th Anniversary Gifts: 18 Wood Gift Ideas (2026 Guide)"
+  description="Celebrate five years with 18 wooden anniversary gifts — jewellery, home décor, kitchen tools and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '5th Anniversary Gifts: 18 Wood Gift Ideas',
+      description: 'A complete guide to the fifth wood anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-23',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 wood anniversary gifts', numberOfItems: gifts5.length,
+      itemListElement: gifts5.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The wood anniversary · year five</p>
+      <h1>Five years, roots running deep.</h1>
+      <p class="lead">Wood is the traditional gift for a fifth wedding anniversary — warm, strong and made to grow more beautiful with time. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What five years means</p>
+      <h2>Why wood fits the fifth anniversary</h2>
+      <p>Five years is the first real milestone. The novelty has settled into rhythm, and a couple has built something together — a home, a routine, a shared way of seeing the world. Wood is an unusually good match for that stage. Every tree adds a ring each year, so a piece of solid wood quite literally carries five years of growth in its grain. It is strong enough to last for generations yet warm and alive to the touch.</p>
+      <p>Traditions are consistent here: wood is the standard fifth-anniversary material in both the US and the UK, while modern lists suggest silverware. Rose quartz and daisies are also associated with the year. This guide focuses on wood because it offers the widest range of meaningful gifts, but a wooden piece paired with quality silverware makes an excellent combined present.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 wood anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts5.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts5.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right wood gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best fifth-anniversary gift fits a life already in progress. If your partner wears jewellery daily, start with the watch, pendant, ring or bracelet. If they cook, a cutting board or coaster set will be used every week. If they love to read, an engraved bookmark is inexpensive but noticed constantly. Matching the gift to an existing habit matters more than the price.</p>
+      <h3>Solid wood or veneer?</h3>
+      <p>Solid wood lasts for decades, can be refinished and has a real grain that makes every piece unique. Veneer looks similar on day one but is a thin layer over a core material. For jewellery, boards and objects handled often, solid wood is worth the extra cost. For a large decorative item, a well-made veneer can still be a good choice.</p>
+      <h3>Know the wood</h3>
+      <p>Walnut is dark and rich, oak is pale and sturdy, cherry warms with age, and bamboo is light, renewable and water-resistant. Each wood takes engraving differently — dense, even-grained woods give the cleanest results. If personalisation matters, ask the maker which wood they recommend for lettering.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Engraving a date, initials, coordinates or five tally marks turns a good object into a personal one. Laser engraving is crisp and permanent; hand-burning is softer and more rustic. Allow extra production time and always request a proof before the maker engraves. Short, specific text almost always beats a generic message.</p>
+      <h3>Think about care</h3>
+      <p>Wood is a living material. Keep it away from long soaks and direct heat, and treat frequently handled pieces with a food-safe mineral oil or beeswax. A little care keeps wooden gifts looking good for decades — a fitting metaphor for an anniversary that has only just begun to run deep.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>5th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/4th/" class="card year-card"><div class="num">4<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Fruit &amp; Flowers anniversary</div></a>
+        <a href="/anniversaries/6th/" class="card year-card"><div class="num">6<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Iron anniversary</div></a>
+        <a href="/materials/wood/" class="card year-card"><div class="alias">All wood gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts21 } from '../../data/gifts21';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(21)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts21.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 21st wedding anniversary?', a: 'Brass and nickel are the traditional twenty-first-anniversary materials in the United States, with nickel often listed as the modern alternative. Iolite and ranunculus are also associated with the year. Brass is the warmer and more versatile choice, with gifts ranging from jewellery to home and bar pieces.' },
+  { q: 'Why is brass associated with twenty-one years of marriage?', a: 'Brass is warm, bright and made more handsome by handling rather than diminished by it. That is a fitting emblem for a marriage in its twenty-first year — established, well-loved and growing richer with everyday use.' },
+  { q: 'What is the difference between brass and bronze?', a: 'Brass is mainly copper and zinc, giving it a brighter golden tone; bronze is mainly copper and tin and is darker and heavier. Both take engraving well, but brass is the traditional twenty-first-anniversary material while bronze belongs to the eighth and nineteenth years.' },
+  { q: 'Will a brass gift tarnish?', a: 'Unlacquered brass gradually darkens and develops a softer antique patina, which many people value. Lacquered brass keeps its bright finish and needs only gentle dusting. If you prefer the piece to stay shiny, choose a lacquered finish or plan to polish it occasionally.' },
+  { q: 'What is a good budget for a 21st anniversary gift?', a: 'There is no fixed rule. Thoughtful brass gifts start around $18 for a keychain, coasters or small tray and rise to $200 or more for a quality piece, a personalised plaque or a decorative sculpture. Meaning usually matters more than the amount spent.' },
+  { q: 'How do I clean and care for brass?', a: 'Dust lacquered brass with a soft dry cloth and avoid abrasive cleaners. For unlacquered pieces, use a dedicated brass polish or a gentle lemon-and-salt paste, then rinse and dry thoroughly. Keep brass away from moisture and harsh chemicals to preserve its finish.' },
+];
+---
+
+<BaseLayout
+  title="21st Anniversary Gifts: 18 Brass Gift Ideas (2026 Guide)"
+  description="Celebrate twenty-one years with 18 brass anniversary gifts — jewellery, home pieces, keepsakes and barware. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '21st Anniversary Gifts: 18 Brass Gift Ideas',
+      description: 'A complete guide to the twenty-first brass anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 brass anniversary gifts', numberOfItems: gifts21.length,
+      itemListElement: gifts21.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The brass anniversary · year twenty-one</p>
+      <h1>Twenty-one years, polished by touch.</h1>
+      <p class="lead">Brass is the traditional gift for a twenty-first wedding anniversary — warm, bright and made more handsome by handling. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What twenty-one years means</p>
+      <h2>Why brass fits the twenty-first anniversary</h2>
+      <p>Twenty-one years is a milestone of arrival. What began as a promise has become a fully lived-in life, with habits, memories and a home that clearly belongs to two people. Brass suits the moment. An alloy of copper and zinc, it has a warm golden brightness and, unlike silver, it grows richer with touch rather than dull — a metal that rewards being lived with.</p>
+      <p>Traditions vary: brass and nickel are the classic twenty-first-anniversary materials in the US, with nickel often listed as the modern alternative. Iolite and ranunculus are also associated with the year. This guide focuses on brass for its range — from jewellery and engraved plates to wind chimes, bookends and serving pieces.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 brass anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts21.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts21.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right brass gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best twenty-first-anniversary gift fits a life already in progress. A partner who reads will notice brass bookends every day; someone who loves a tidy desk will use an engraved plate or tray for years. Match the object to a real habit and it becomes part of the routine.</p>
+      <h3>Understand brass</h3>
+      <p>Brass is primarily copper and zinc, with a warmer, more golden tone than bronze and a brighter shine. Solid brass feels heavy and lasts indefinitely; brass-plated items are lighter and cheaper but the coating can wear at edges and touch points. Look for a clear material description so you know what you are buying.</p>
+      <h3>Patina and finish</h3>
+      <p>Left unlacquered, brass gradually darkens and develops a softer, antique character that many people prefer. Lacquered brass keeps its bright showroom shine and needs only dusting. Decide which look the recipient wants — a living finish that changes with time or a stable polished surface — before you choose.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Laser engraving, etching and hand-stamping all suit brass well. A crisp date, two initials or a short phrase on a plate, keychain or plaque makes the gift personal. Request a proof before engraving, keep the wording short and confirm the maker can engrave the exact item you have chosen.</p>
+      <h3>Care and longevity</h3>
+      <p>Polish lacquered brass with a soft dry cloth and avoid abrasive cleaners that can scratch the coating. Unlacquered pieces can be left to age naturally or refreshed with a brass cleaner or a gentle lemon-and-salt paste. Keep brass dry and away from harsh chemicals, and it will stay handsome for decades.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>21st anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/20th/" class="card year-card"><div class="num">20<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">China anniversary</div></a>
+        <a href="/anniversaries/22nd/" class="card year-card"><div class="num">22<span class="serif" style="font-size:1.1rem;vertical-align:top">nd</span></div><div class="alias">Copper anniversary</div></a>
+        <a href="/materials/brass/" class="card year-card"><div class="alias">All brass gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

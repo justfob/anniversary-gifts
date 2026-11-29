@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { materials } from '../../data/materials';
+---
+
+<BaseLayout
+  title="Wedding Anniversary Gift Materials Explained"
+  description="Explore the materials behind wedding anniversary gifts — paper, cotton, leather, copper, silver, gold, diamond and more — and which years they belong to."
+>
+  <section class="section-tight">
+    <div class="container">
+      <a href="/" class="back-link">← Home</a>
+      <p class="eyebrow">By material</p>
+      <h1>Anniversary gift materials</h1>
+      <p class="lead narrow">Every anniversary material carries an idea about the kind of bond being celebrated. Here is what each one means and which years it belongs to.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="grid grid-4">
+        {materials.map((m) => (
+          <a href={`/materials/${m.slug}/`} class="card material-card">
+            <div class="swatch" style={`background:${m.color}`}></div>
+            <h3>{m.name}</h3>
+            <p>{m.symbol}<br/><span class="muted">{m.years.length} {m.years.length === 1 ? 'year' : 'years'}: {m.years.slice(0, 5).map((y) => `${y}`).join(', ')}{m.years.length > 5 ? '…' : ''}</span></p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

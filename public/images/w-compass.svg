@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Wooden compass"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#9C6B3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="200" cy="200" r="120" fill="#E7CEA9" stroke-width="10"/>
+    <path d="M95 147.5 q52.5 -8 105 0 t105 0 M95 210.5 q63 8 126 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/>
+    <circle cx="200" cy="200" r="92" fill="#FFFFFF" stroke="#6E4626" stroke-width="4"/>
+    <path d="M200 118 l18 82 l-18 82 l-18 -82 Z" fill="#9C6B3F" stroke="none"/>
+    <path d="M200 118 l18 82 h-18 Z" fill="#6E4626" stroke="none"/>
+    <path d="M118 200 h164 M200 118 v164" stroke="#6E4626" stroke-width="1.5"/>
+    <text x="200" y="86" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#3A2A1E" stroke="none">N</text>
+    <circle cx="200" cy="200" r="8" fill="#3A2A1E" stroke="none"/></g></svg>

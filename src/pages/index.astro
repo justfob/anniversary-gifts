@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { anniversaries } from '../data/years';
+import { materials } from '../data/materials';
+
+const featured = anniversaries.filter((a) => a.featured);
+const quickMaterials = materials.slice(0, 8);
+---
+
+<BaseLayout
+  title="Anniversary Gifts by Year & Material | Anniversary Gift Atlas"
+  description="Find the perfect wedding anniversary gift. Browse all 1st–60th anniversaries by year or by traditional and modern gift material, with curated ideas and expert advice."
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Anniversary Gift Atlas',
+    description: 'Wedding anniversary gift ideas organised by year and material.',
+    potentialAction: { '@type': 'SearchAction', target: '/anniversaries/{search_term_string}', 'query-input': 'required name=search_term_string' },
+  }}
+>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">A gift with meaning, every year</p>
+      <h1>The right gift starts with the right story.</h1>
+      <p class="lead">Every wedding anniversary has its own material and its own meaning. Tell us the year — or the material — and we will help you find a gift that actually says something.</p>
+      <div class="hero-actions">
+        <a href="/anniversaries/" class="btn btn-primary">Browse by anniversary year</a>
+        <a href="/materials/" class="btn btn-outline">Browse by material</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-strip">
+    <div class="container section-tight">
+      <div class="grid grid-3">
+        <div class="feature-item"><div class="feature-num">60</div><h3>Anniversaries covered</h3><p>From the 1st paper year to the 60th diamond jubilee.</p></div>
+        <div class="feature-item"><div class="feature-num">32</div><h3>Gift materials explained</h3><p>Traditional, modern and regional variations, all in one place.</p></div>
+        <div class="feature-item"><div class="feature-num">18</div><h3>Curated picks per guide</h3><p>Detailed, honest reviews — not just a list of links.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Start here</p>
+        <h2>Popular anniversaries</h2>
+        <p>These are the milestone years people search for most. Each page includes the meaning of the year, curated gift ideas and practical buying advice.</p>
+      </div>
+      <div class="grid grid-4">
+        {featured.map((a) => (
+          <a href={`/anniversaries/${a.slug}/`} class="card year-card featured">
+            <span class="swatch" style={`background:${a.color ?? '#B87333'}`}></span>
+            <div class="num">{a.year}<span class="serif" style="font-size:1.2rem;vertical-align:top">{a.ordinal.slice(String(a.year).length)}</span></div>
+            <div class="alias">{a.alias}</div>
+            <div class="material">{a.traditional.join(' · ')}</div>
+          </a>
+        ))}
+      </div>
+      <div style="margin-top:28px"><a href="/anniversaries/" class="btn btn-outline btn-sm">See all 60 years →</a></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Another way in</p>
+        <h2>Choose by material</h2>
+        <p>Some people already know what the material should be. Explore the meanings and see which anniversary years each material belongs to.</p>
+      </div>
+      <div class="grid grid-4">
+        {quickMaterials.map((m) => (
+          <a href={`/materials/${m.slug}/`} class="card material-card">
+            <div class="swatch" style={`background:${m.color}`}></div>
+            <h3>{m.name}</h3>
+            <p>{m.symbol} · {m.years.length} {m.years.length === 1 ? 'year' : 'years'}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow">Featured guide</p>
+        <h2>Seven years together: the copper anniversary</h2>
+        <p>Copper is warm, conductive and made to develop character over time. Our complete guide covers 18 different gift ideas — from handmade jewellery to kitchen tools — with honest advice about what to look for and who each gift suits.</p>
+      </div>
+      <a href="/anniversaries/7th/" class="btn btn-primary">Read the copper anniversary guide</a>
+    </div>
+  </section>
+</BaseLayout>

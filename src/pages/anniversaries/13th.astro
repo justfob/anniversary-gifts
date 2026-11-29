@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts13 } from '../../data/gifts13';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(13)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts13.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 13th wedding anniversary?', a: 'Lace is the traditional thirteenth-anniversary gift in both the United States and the United Kingdom. Textiles and furs are sometimes listed as modern alternatives, and citrine and hollyhocks are also associated with the year. Lace is the most distinctive choice, with gifts ranging from jewellery to table linens.' },
+  { q: 'Why is lace associated with thirteen years of marriage?', a: 'Lace is made one thread at a time, each knot and loop adding to a delicate, intricate whole. That mirrors a marriage in its thirteenth year: the beauty is in the accumulated details and the patient work of weaving two lives closely together.' },
+  { q: 'Is handmade lace better than machine lace?', a: 'Handmade lace has slight irregularities and a softness that many people value, and it can become a treasured heirloom. Machine lace is more uniform and far more affordable, and high-quality versions can look beautiful. Choose based on the recipient and how the piece will be used rather than the label alone.' },
+  { q: 'How do I choose good quality lace?', a: 'Check the fibre content, the evenness of the work and the edge finish. Handmade lace shows small, charming variations; machine lace should be consistent without loose threads. A scalloped, neatly secured border lasts longer than a raw cut edge, and cotton or silk generally ages more gracefully than synthetic fibres.' },
+  { q: 'What is a good budget for a 13th anniversary gift?', a: 'There is no fixed rule. Thoughtful lace gifts start around $15 for a handkerchief or trim detail and rise to $200 or more for a quality tablecloth, a handmade piece or a personalised keepsake. Thought and personalisation usually matter more than price.' },
+  { q: 'How should I care for a lace gift?', a: 'Hand-wash in cool water with a mild detergent, support the fabric while wet and lay it flat to dry. Keep lace away from rough fasteners and sharp jewellery that can snag the threads, and store it folded with acid-free tissue rather than hanging it for long periods.' },
+];
+---
+
+<BaseLayout
+  title="13th Anniversary Gifts: 18 Lace Gift Ideas (2026 Guide)"
+  description="Celebrate thirteen years with 18 lace anniversary gifts — jewellery, home linens, keepsakes and personalised pieces. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '13th Anniversary Gifts: 18 Lace Gift Ideas',
+      description: 'A complete guide to the thirteenth lace anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 lace anniversary gifts', numberOfItems: gifts13.length,
+      itemListElement: gifts13.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The lace anniversary · year thirteen</p>
+      <h1>Thirteen years, woven with detail.</h1>
+      <p class="lead">Lace is the traditional gift for a thirteenth wedding anniversary — delicate, intricate and made one thread at a time. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What thirteen years means</p>
+      <h2>Why lace fits the thirteenth anniversary</h2>
+      <p>Thirteen years is the anniversary of details. By now the big milestones are familiar, and what stands out is the accumulated texture of a shared life — the small gestures, the private jokes, the careful work of knowing another person. Lace is an apt emblem. It turns a single thread into something elaborate and lovely through patience and repetition, each knot and loop contributing to a delicate whole.</p>
+      <p>Traditions are consistent: lace is the standard thirteenth-anniversary material, with textiles and furs listed as modern alternatives in some countries. Citrine and hollyhocks are also associated with the year. This guide focuses on lace for its range — from jewellery and table linens to personalised keepsakes that carry the meaning of the year.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 lace anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts13.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts13.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right lace gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best thirteenth-anniversary gift fits a life already in progress. A partner who loves to host will use a lace tablecloth for years; someone who appreciates delicate jewellery will wear a lace-inspired piece often. Choose around a real habit and the gift becomes part of daily life rather than a cupboard ornament.</p>
+      <h3>Know your lace</h3>
+      <p>Handmade lace such as bobbin, needle or crochet lace carries slight irregularities that signal real craft. Machine lace is more uniform and affordable, and modern laser-cut versions can be very fine. Cotton lace is soft and washable; silk lace has a subtle sheen; synthetic lace is the most durable but feels less natural. Look for a clear fibre content and a fabric label that explains how to care for it.</p>
+      <h3>Scale and detail matter</h3>
+      <p>A fine lace on a small collar reads differently from the same pattern across a tablecloth. Consider where the piece will be used and choose a scale that suits the setting. Check the edge finish — a neatly scalloped or hand-finished border lasts far longer than a loose machine edge that unravels.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>An embroidered date on a lace handkerchief, a monogram on a lace-trimmed album or a custom motif drawn from a wedding invitation turns a beautiful object into a personal one. Keep lettering small enough to suit the delicate fabric, and request a proof before the maker stitches or prints.</p>
+      <h3>Care and longevity</h3>
+      <p>Lace rewards gentle handling. Hand-wash in cool water, support the fabric while wet and dry flat to preserve its shape. Keep it away from rough Velcro, zips and sharp jewellery, which can catch the threads. Store it folded with acid-free tissue rather than hanging under its own weight. With care, lace stays intricate and lovely for decades.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>13th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/12th/" class="card year-card"><div class="num">12<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Silk anniversary</div></a>
+        <a href="/anniversaries/14th/" class="card year-card"><div class="num">14<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Ivory anniversary</div></a>
+        <a href="/materials/lace/" class="card year-card"><div class="alias">All lace gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

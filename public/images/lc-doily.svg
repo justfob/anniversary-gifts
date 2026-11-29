@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="lace anniversary gift illustration"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#B9A9BE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="200" cy="200" r="120" fill="#F2ECF3" stroke-width="6"/>
+    <circle cx="200" cy="200" r="96" fill="none" stroke="#7E6C86" stroke-width="2.5" stroke-dasharray="5 7"/>
+    <circle cx="200" cy="200" r="60" fill="#FFFFFF" stroke="#7E6C86" stroke-width="3"/>
+    <path d="M200 140 v-18 M200 278 v18 M140 200 h-18 M278 200 h18 M158 158 l-13 -13 M260 260 l13 13 M260 158 l13 -13 M158 260 l-13 13" stroke="#7E6C86" stroke-width="2.5"/>
+    <text x="200" y="218" text-anchor="middle" font-family="Georgia,serif" font-size="42" fill="#4E4056" stroke="none">13</text></g></svg>

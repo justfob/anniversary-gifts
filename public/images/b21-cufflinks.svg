@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="brass anniversary gift illustration"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#B5A642" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="140" cy="160" r="42" fill="#EFE9C4" stroke-width="7"/>
+    <circle cx="260" cy="160" r="42" fill="#EFE9C4" stroke-width="7"/>
+    <circle cx="140" cy="160" r="26" fill="#FFFFFF" stroke="#7E7530" stroke-width="2.5"/>
+    <circle cx="260" cy="160" r="26" fill="#FFFFFF" stroke="#7E7530" stroke-width="2.5"/>
+    <path d="M140 202 v60 M260 202 v60" stroke="#7E7530" stroke-width="6"/>
+    <path d="M124 262 h32 M244 262 h32" stroke="#7E7530" stroke-width="7"/>
+    <text x="140" y="170" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#4B4620" stroke="none">21</text><text x="260" y="170" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#4B4620" stroke="none">21</text></g></svg>

@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts8 } from '../../data/gifts8';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(8)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts8.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for an 8th wedding anniversary?', a: 'Bronze (often paired with pottery) is the traditional eighth-anniversary gift in the United States. Modern lists suggest linen or lace, and tourmaline and clematis are also associated with the year. Bronze offers the widest range of lasting, personal gifts.' },
+  { q: 'Why is bronze associated with eight years of marriage?', a: 'Bronze combines the warmth of copper with the endurance of tin, becoming harder and more resilient than either metal alone. It is a natural symbol of a partnership strengthened by years of shared life — warm, substantial and made to last.' },
+  { q: 'What is the difference between bronze and brass?', a: 'Bronze is mainly copper and tin; brass is mainly copper and zinc. Bronze is generally darker, heavier and more corrosion-resistant, while brass is brighter and more golden. Both take engraving well, but bronze is the traditional eighth-anniversary material.' },
+  { q: 'Will a bronze gift tarnish?', a: 'Over time, unlacquered bronze develops a patina — a brown or green surface layer that many people value for its character and protection. Lacquered bronze keeps its shine and needs only gentle dusting. If you prefer a bright finish, look for a lacquered piece or one that can be polished.' },
+  { q: 'What is a good budget for an 8th anniversary gift?', a: 'There is no fixed rule. Thoughtful bronze gifts start around $20 for a bookmark, stopper or keychain and rise to $200 or more for a sculptural piece, a quality watch or a personalised plaque. Personalisation usually matters more than price.' },
+  { q: 'Is solid bronze better than bronze-plated?', a: 'Solid bronze lasts indefinitely, can be polished or refinished and feels substantial. Bronze-plated items are lighter and cheaper, but the thin coating can wear off at edges and points of contact. For everyday jewellery or items handled often, solid bronze is the better long-term choice.' },
+];
+---
+
+<BaseLayout
+  title="8th Anniversary Gifts: 18 Bronze Gift Ideas (2026 Guide)"
+  description="Celebrate eight years with 18 bronze anniversary gifts — jewellery, home décor, kitchen pieces and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '8th Anniversary Gifts: 18 Bronze Gift Ideas',
+      description: 'A complete guide to the eighth bronze anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 bronze anniversary gifts', numberOfItems: gifts8.length,
+      itemListElement: gifts8.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The bronze anniversary · year eight</p>
+      <h1>Eight years, tempered and enduring.</h1>
+      <p class="lead">Bronze is the traditional gift for an eighth wedding anniversary — the warmth of copper hardened by tin, strengthened by eight years of shared life. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What eight years means</p>
+      <h2>Why bronze fits the eighth anniversary</h2>
+      <p>Eight years is a milestone of quiet confidence. A couple has weathered change, built routines and learned exactly how to work together. Bronze is a fitting emblem: an alloy that takes the warmth and colour of copper and adds the hardness of tin, becoming stronger than either metal alone. It does not shine as brightly as gold, but it lasts and deepens with age.</p>
+      <p>Traditions vary slightly by country. In the US the eighth anniversary is bronze or pottery, while modern lists suggest linen and lace; tourmaline and clematis are also associated with the year. This guide focuses on bronze for its range — from sculptural home pieces to jewellery that can be engraved and worn for decades.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 bronze anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts8.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts8.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right bronze gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best eighth-anniversary gift fits a life already in progress. A partner who loves jewellery will treasure a hammered cuff or cast ring; someone who hosts will use a bronze vase or candlesticks for years. Match the object to an existing habit and it will be noticed far more often than something chosen purely for the material.</p>
+      <h3>Understand what bronze is</h3>
+      <p>Bronze is primarily copper and tin, sometimes with small additions of other metals. The mix gives it warmth, weight and corrosion resistance that plain copper lacks. Solid bronze feels substantial and can be polished or left to develop a patina; bronze-plated items are lighter and cheaper but the coating can wear through with handling.</p>
+      <h3>Patina: feature or flaw?</h3>
+      <p>Left outdoors or handled over time, bronze develops a brown-green patina that many people find beautiful and protective. Indoor pieces are usually lacquered to preserve a warm metallic shine. Decide which look the recipient prefers: a lacquered piece stays bright with little effort, while an unlacquered one is meant to change and needs occasional polishing if shine is wanted.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Engraved dates, initials, a short message or the coordinates of a meaningful place turn a bronze object into a personal one. Laser engraving is crisp and permanent; hand-stamping is softer and more rustic. Always request a proof first and keep the wording short — eight years, a wedding date or two initials often say enough.</p>
+      <h3>Weight and care</h3>
+      <p>Bronze is noticeably heavier than aluminium or plastic, which is part of its feeling of quality but matters for wall pieces and wearable items. Dust with a soft cloth and polish lacquered pieces only with a non-abrasive cleaner. With minimal care, bronze gifts hold their appearance for decades.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>8th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/7th/" class="card year-card"><div class="num">7<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Copper anniversary</div></a>
+        <a href="/anniversaries/9th/" class="card year-card"><div class="num">9<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Pottery anniversary</div></a>
+        <a href="/materials/bronze/" class="card year-card"><div class="alias">All bronze gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

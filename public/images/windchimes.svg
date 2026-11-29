@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Copper wind chimes"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#B87333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M100 80 h200" stroke="#A65D2E" stroke-width="6"/>
+    <path d="M140 80 v40 M200 80 v40 M260 80 v40" stroke="#A65D2E"/>
+    <rect x="126" y="120" width="28" height="120" rx="6" fill="#F3E4D3"/>
+    <rect x="186" y="120" width="28" height="150" rx="6" fill="#F3E4D3"/>
+    <rect x="246" y="120" width="28" height="100" rx="6" fill="#F3E4D3"/>
+    <circle cx="200" cy="300" r="22" fill="#F3E4D3"/>
+    <text x="200" y="309" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#3A2A1E" stroke="none">7</text>
+    <path d="M200 120 v-40" stroke="#A65D2E"/></g></svg>

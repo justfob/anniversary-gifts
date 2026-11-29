@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="pottery anniversary gift illustration"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#B98A6B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M200 40 v32" stroke="#8A5F45" stroke-width="5"/>
+    <rect x="186" y="68" width="28" height="18" rx="3" fill="#EAD7C6" stroke-width="4"/>
+    <circle cx="200" cy="205" r="90" fill="#EAD7C6" stroke-width="8"/>
+    <circle cx="200" cy="205" r="72" fill="#FFFFFF" stroke="#8A5F45" stroke-width="3"/>
+    <path d="M150 150 q50 30 100 0 M150 260 q50 -30 100 0" fill="none" stroke="#8A5F45" stroke-width="2.5" opacity="0.7"/>
+    <text x="200" y="228" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#50362A" stroke="none">9</text></g></svg>

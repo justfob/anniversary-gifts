@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Personalised wooden music box"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#9C6B3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="100" y="180" width="200" height="120" rx="8" fill="#E7CEA9" stroke-width="8"/>
+    <path d="M100 180 q0 -70 100 -70 q100 0 100 70 Z" fill="#E7CEA9" stroke-width="8"/>
+    <path d="M106 215 q47 -8 94 0 t94 0 M106 245 q56.4 8 112.8 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/>
+    <path d="M200 110 v70" stroke="#6E4626" stroke-width="3"/>
+    <path d="M150 240 q25 -25 50 0 q25 25 50 0" stroke="#6E4626" stroke-width="3"/>
+    <text x="200" y="215" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#3A2A1E" stroke="none">5</text></g></svg>

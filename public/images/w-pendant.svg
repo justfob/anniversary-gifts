@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Carved wooden pendant necklace"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#9C6B3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 20 C 170 20, 165 60, 200 78 C 235 60, 230 20, 200 20 Z" fill="#E7CEA9"/>
+    <circle cx="200" cy="20" r="9" fill="#FFFFFF"/>
+    <circle cx="200" cy="175" r="62" fill="#E7CEA9" stroke-width="7"/>
+    <circle cx="200" cy="175" r="48" fill="#FFFFFF" stroke="#6E4626" stroke-width="2.5"/>
+    <text x="200" y="188" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#6E4626" stroke="none">5</text>
+    <path d="M120 190 C 120 320, 280 320, 280 190" stroke="#6E4626" stroke-width="3"/></g></svg>

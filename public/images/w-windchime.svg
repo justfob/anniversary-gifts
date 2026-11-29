@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Wooden wind chime"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#9C6B3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 70 h200" stroke="#6E4626" stroke-width="7"/>
+    <path d="M200 70 v30 M140 70 v30 M260 70 v30" stroke="#6E4626" stroke-width="3"/>
+    <rect x="126" y="100" width="28" height="150" rx="5" fill="#E7CEA9"/>
+    <rect x="186" y="100" width="28" height="190" rx="5" fill="#E7CEA9"/>
+    <rect x="246" y="100" width="28" height="125" rx="5" fill="#E7CEA9"/>
+    <path d="M130 142.5 q5 -8 10 0 t10 0 M130 181.5 q6 8 12 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/><path d="M190 152.5 q5 -8 10 0 t10 0 M190 203.5 q6 8 12 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/><path d="M250 136.25 q5 -8 10 0 t10 0 M250 167.75 q6 8 12 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/>
+    <circle cx="200" cy="320" r="26" fill="#E7CEA9" stroke="#6E4626" stroke-width="4"/>
+    <text x="200" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#3A2A1E" stroke="none">5</text></g></svg>

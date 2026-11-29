@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts19 } from '../../data/gifts19';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(19)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts19.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 19th wedding anniversary?', a: 'Bronze is the traditional nineteenth-anniversary gift in most lists, with gold sometimes offered as a modern alternative. Garnets and chrysanthemums are also associated with the year. Bronze offers warm, lasting gifts from jewellery and sculpture to home and bar pieces.' },
+  { q: 'Why is bronze associated with nineteen years of marriage?', a: 'Bronze deepens in colour and character the longer it is lived with, developing a patina rather than simply wearing out. That is a fitting image for a marriage in its nineteenth year — warm, substantial and more interesting with time.' },
+  { q: 'What is the difference between bronze and brass?', a: 'Bronze is mainly copper and tin; brass is mainly copper and zinc. Bronze is generally darker, heavier and more corrosion-resistant, while brass is brighter and more golden. Both take engraving well, but bronze is the traditional nineteenth-anniversary material.' },
+  { q: 'Will a bronze gift develop a patina?', a: 'Unlacquered bronze gradually develops a brown or green surface patina that many people value for its beauty and protection. Lacquered bronze keeps its shine and needs only gentle dusting. If you prefer a bright finish, choose a lacquered piece or one that can be polished.' },
+  { q: 'What is a good budget for a 19th anniversary gift?', a: 'There is no fixed rule. Thoughtful bronze gifts start around $20 for a bookmark, keychain or small plate and rise to $200 or more for a sculpture, a quality piece of barware or a personalised plaque. Meaning usually matters more than the amount spent.' },
+  { q: 'Is solid bronze better than bronze-plated?', a: 'Solid bronze lasts indefinitely, can be polished or refinished and feels substantial. Plated items are lighter and cheaper but the thin coating can wear through at edges and touch points. For jewellery or items handled often, solid bronze is the better long-term choice.' },
+];
+---
+
+<BaseLayout
+  title="19th Anniversary Gifts: 18 Bronze Gift Ideas (2026 Guide)"
+  description="Celebrate nineteen years with 18 bronze anniversary gifts — jewellery, sculptures, home pieces, barware and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '19th Anniversary Gifts: 18 Bronze Gift Ideas',
+      description: 'A complete guide to the nineteenth bronze anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 bronze anniversary gifts', numberOfItems: gifts19.length,
+      itemListElement: gifts19.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The bronze anniversary · year nineteen</p>
+      <h1>Nineteen years, deepened by time.</h1>
+      <p class="lead">Bronze is the traditional gift for a nineteenth wedding anniversary — warm, substantial and made richer by the years. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What nineteen years means</p>
+      <h2>Why bronze fits the nineteenth anniversary</h2>
+      <p>Nineteen years is a year of patina. The shine of the early decades has given way to something deeper and more characterful — a relationship that has been handled, tested and quietly polished by time. Bronze mirrors that exactly. An alloy of copper and tin, it begins warm and bright and gradually develops a rich surface that many people come to prefer over the original finish.</p>
+      <p>Bronze is the traditional nineteenth-anniversary material, with gold listed as a modern alternative in some lists. Garnets and chrysanthemums are also associated with the year. This guide focuses on bronze for its range — from jewellery and sculpture to bookends, barware and pieces engraved with the date.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 bronze anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts19.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts19.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right bronze gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best nineteenth-anniversary gift fits a life already in progress. A partner who loves books will notice bronze bookends every day; someone who enjoys a well-made home will place a sculptural piece where it can be admired. Match the object to a real habit and it becomes part of the routine.</p>
+      <h3>Know what bronze is</h3>
+      <p>Bronze is mainly copper and tin, valued for its warmth, weight and corrosion resistance. Solid bronze feels substantial and lasts indefinitely; bronze-plated items are lighter and cheaper but the coating can wear at edges and points of contact. Look for a clear material description and a finish suited to how the piece will be used.</p>
+      <h3>Patina: feature or flaw?</h3>
+      <p>Left unlacquered, bronze develops a brown-green patina that many people value for its character and protection. Lacquered pieces keep a bright metallic shine and need only gentle dusting. Decide which look the recipient prefers — a living finish that changes with time, or a stable polished surface.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Laser engraving and hand-stamping both suit bronze. A crisp date, two initials or a short phrase on a plaque or plate makes the gift personal. Request a proof before engraving, keep the wording short, and confirm the maker can engrave the exact item you have chosen rather than a similar one.</p>
+      <h3>Weight and care</h3>
+      <p>Bronze is noticeably heavy, which adds a sense of quality but matters for wall pieces and shelves — check the fixings. Dust regularly with a soft cloth, polish lacquered pieces only with non-abrasive products and keep unlacquered pieces dry if you want to slow patina. With minimal care, bronze holds its appearance for decades.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>19th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/18th/" class="card year-card"><div class="num">18<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Porcelain anniversary</div></a>
+        <a href="/anniversaries/20th/" class="card year-card"><div class="num">20<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">China anniversary</div></a>
+        <a href="/materials/bronze/" class="card year-card"><div class="alias">All bronze gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts9 } from '../../data/gifts9';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(9)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts9.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 9th wedding anniversary?', a: 'Pottery, often paired with willow, is the traditional ninth-anniversary gift in both the United States and the United Kingdom. Modern lists suggest leather, and topaz and chrysanthemums are also associated with the year. Pottery is the more versatile choice, with gifts ranging from everyday tableware to personalised ceramic keepsakes.' },
+  { q: 'Why is pottery associated with nine years of marriage?', a: 'Pottery is shaped slowly by patient hands and fired until it lasts. Willow, the other traditional material, bends without breaking. Together they symbolise a marriage that has learned to be both strong and flexible — formed with care over nine years and made to endure.' },
+  { q: 'Can I give both pottery and leather for the ninth anniversary?', a: 'Yes. Many couples combine the traditional and modern materials — a hand-thrown vase paired with a leather journal, or a ceramic mug beside a leather bookmark. Mixing the two is a thoughtful way to honour both lists.' },
+  { q: 'What is the difference between stoneware, earthenware and porcelain?', a: 'Stoneware fires at high heat and is dense, strong and often oven-safe. Earthenware fires lower, is more porous and has a warm rustic feel but chips more easily. Porcelain is fine, pale and slightly translucent, ideal for elegant tableware. Check the material before buying anything intended for daily use.' },
+  { q: 'What is a good budget for a 9th anniversary gift?', a: 'There is no fixed rule. Meaningful pottery gifts start around $15 for a mug or ornament and rise to $150 or more for a hand-thrown dinner service, a statement vase or a personalised piece. Thought and personalisation usually matter more than the amount spent.' },
+  { q: 'How should I care for a handmade ceramic gift?', a: 'Hand-wash handmade pieces even when they are labelled dishwasher-safe, and avoid sudden temperature changes that can cause cracking. Do not use abrasive cleaners on glazed surfaces. If a piece breaks, a food-safe epoxy can repair it, and a visible mend is often embraced as part of its history.' },
+];
+---
+
+<BaseLayout
+  title="9th Anniversary Gifts: 18 Pottery Gift Ideas (2026 Guide)"
+  description="Celebrate nine years with 18 pottery anniversary gifts — vases, tableware, ceramics, jewellery and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '9th Anniversary Gifts: 18 Pottery Gift Ideas',
+      description: 'A complete guide to the ninth pottery anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 pottery anniversary gifts', numberOfItems: gifts9.length,
+      itemListElement: gifts9.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The pottery anniversary · year nine</p>
+      <h1>Nine years, shaped by patient hands.</h1>
+      <p class="lead">Pottery is the traditional gift for a ninth wedding anniversary — formed slowly, fired to last and made more beautiful by the marks of the hand. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What nine years means</p>
+      <h2>Why pottery fits the ninth anniversary</h2>
+      <p>Nine years is a milestone of patience. A couple has learned that lasting things are shaped slowly, with attention and a willingness to be remade when necessary. Pottery captures that better than almost any material: a lump of clay is centred on a wheel, coaxed into form by patient hands and fired until it holds its shape for generations.</p>
+      <p>Traditions are consistent: pottery, often paired with willow, is the standard ninth-anniversary material in both the US and the UK, while modern lists suggest leather. Topaz and chrysanthemums are also associated with the year. This guide focuses on pottery for its range — from a hand-thrown vase and a dinner service to ceramic jewellery and a personalised ornament marked with the date.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 pottery anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts9.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts9.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right pottery gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best ninth-anniversary gift fits a life already in progress. A partner who cooks daily will use a stoneware bowl or mug constantly; someone who loves flowers will display a vase for years. Choose around a real habit and the piece becomes part of the home rather than a cupboard ornament.</p>
+      <h3>Know your clay</h3>
+      <p>Stoneware fires at high temperature and is dense, durable and usually oven-safe. Earthenware fires lower, stays porous and often has a warmer rustic look, but it chips more easily. Porcelain is fine, pale and strong, with a translucent quality that suits elegant tableware. Ask what the piece is made from and whether it is food-safe.</p>
+      <h3>Glazes and safety</h3>
+      <p>A food-safe glaze should be free of lead and cadmium and properly fired so it does not leach into food or drink. Fine hairline cracks in the glaze, known as crazing, are a normal feature of some handmade work but can harbour stains. If the piece will hold hot drinks or go in the oven, confirm it is rated for that use.</p>
+      <h3>Handmade variation is the point</h3>
+      <p>Hand-thrown ceramics carry slight differences in shape, glaze pooling and texture. These are signs of a genuine handmade object rather than defects. If the recipient prefers perfect uniformity, slip-cast porcelain may suit better. Look for a smooth foot ring, an even glaze and a maker who describes their process honestly.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Hand-painted initials, an impressed date, a stamped message on the base or a custom glaze colour turn a ceramic piece into a personal one. Ask for a photograph of the finished item before it ships, since handwork varies. Short text reads best: nine years, a wedding date or two initials is plenty.</p>
+      <h3>Care and longevity</h3>
+      <p>Hand-wash handmade ceramics even when a piece is labelled dishwasher-safe, and avoid sudden temperature changes that cause thermal shock. Ceramic can be repaired with a food-safe epoxy if it breaks, though a visible mend is often part of the story. With gentle care, a pottery gift stays in daily use for decades.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>9th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/8th/" class="card year-card"><div class="num">8<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Bronze anniversary</div></a>
+        <a href="/anniversaries/10th/" class="card year-card"><div class="num">10<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Tin anniversary</div></a>
+        <a href="/materials/pottery/" class="card year-card"><div class="alias">All pottery gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

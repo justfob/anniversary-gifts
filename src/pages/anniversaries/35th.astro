@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts35 } from '../../data/gifts35';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(35)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts35.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 35th wedding anniversary?', a: 'Coral, often paired with honeysuckle, is both the traditional and modern thirty-fifth-anniversary gift. Because genuine coral is harvested from endangered reefs and its trade is heavily restricted, couples today choose ethical coral-inspired alternatives such as coral-tone ceramics, reef art and simulated coral.' },
+  { q: 'Why is coral associated with thirty-five years of marriage?', a: 'A coral reef grows slowly, layer by layer, into a vibrant and enduring structure that shelters other life. It is a fitting emblem for a marriage built patiently over thirty-five years into something beautiful and supportive.' },
+  { q: 'Is it acceptable to give real coral?', a: 'No. Genuine coral is taken from fragile, endangered reefs and its trade is illegal or heavily restricted in most countries. Ethical alternatives — coral-tone ceramics, reef-inspired art and simulated coral — give the same warmth and meaning without harm.' },
+  { q: 'What is a good coral alternative for a gift?', a: 'Coral-glazed ceramics, resin or simulated coral, reef-motif prints and hand-carved forms in sustainable materials all work well. Choose an alternative that clearly names its material, and consider how the recipient will use and care for it.' },
+  { q: 'What is a good budget for a 35th anniversary gift?', a: 'There is no fixed rule. Thoughtful coral-inspired gifts start around $15 for an ornament or small ceramic piece and rise to $200 or more for a quality vase, a handmade piece or a personalised keepsake. Thought usually matters more than the amount spent.' },
+  { q: 'How do I care for a coral-inspired gift?', a: 'Wash ceramic pieces in warm soapy water and wipe resin or simulated coral with a soft damp cloth. Keep them out of strong sunlight, which can fade some finishes, and store them away from harder objects that might scratch the surface.' },
+];
+---
+
+<BaseLayout
+  title="35th Anniversary Gifts: 18 Coral Gift Ideas (2026 Guide)"
+  description="Celebrate thirty-five years with 18 coral anniversary gifts — jewellery, home pieces, keepsakes and ethical coral-inspired designs. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '35th Anniversary Gifts: 18 Coral Gift Ideas',
+      description: 'A complete guide to the thirty-fifth coral anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 coral anniversary gifts', numberOfItems: gifts35.length,
+      itemListElement: gifts35.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The coral anniversary · year thirty-five</p>
+      <h1>Thirty-five years, vibrant and enduring.</h1>
+      <p class="lead">Coral is the traditional gift for a thirty-fifth wedding anniversary — a living structure built slowly into something beautiful. Here are 18 ethical, coral-inspired ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What thirty-five years means</p>
+      <h2>Why coral fits the thirty-fifth anniversary</h2>
+      <p>Thirty-five years is a testament to patient growth. A coral reef is built by tiny organisms over immense spans of time, layer upon layer, until it becomes a vibrant structure sheltering countless lives. That is a powerful image for a marriage that has been built carefully over three and a half decades and become a foundation for everyone around it.</p>
+      <p>Coral, paired with honeysuckle, is both the traditional and modern thirty-fifth-anniversary material. Because genuine coral is harvested from endangered reefs and its trade is illegal or heavily restricted, this guide focuses entirely on ethical alternatives — coral-toned ceramics, reef-inspired art, simulated coral and plant-based materials that carry the meaning without the harm.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 coral anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts35.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts35.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right coral gift</h2>
+      <h3>Choose ethical, reef-safe alternatives</h3>
+      <p>Genuine coral is taken from fragile reefs and its trade is illegal or heavily restricted in most countries. Look for coral-inspired alternatives instead: coral-tone glazes on ceramics, resin or simulated coral, reef-motif prints and hand-carved forms in sustainable materials. A reputable seller will state the material clearly; if a listing is vague, ask before buying.</p>
+      <h3>Start with the person, not the material</h3>
+      <p>The best thirty-fifth-anniversary gift fits a life already in progress. A partner who loves the coast will display reef-inspired art for years; someone who enjoys a warm table will use coral-tone ceramics often. Match the piece to a real habit and it becomes part of daily life.</p>
+      <h3>Colour and material matter</h3>
+      <p>Coral tones range from soft blush to vivid orange-pink. Choose a shade that suits the recipient's home rather than the brightest option. Glazed ceramic has a lasting, cleanable finish; resin takes fine detail but can fade in sunlight; textile prints bring the motif without fragility. Check the material and how it should be cleaned.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>An engraved date on a keepsake, a printed reef motif drawn from a favourite place or a monogram on ceramic turns a coral gift personal. Because glazes and resins vary, request a photo of the finished item before it ships. Keep any wording short — thirty-five years, a wedding date or two initials reads best.</p>
+      <h3>Care and longevity</h3>
+      <p>Wash coral-tone ceramics in warm soapy water and wipe resin with a soft damp cloth. Keep alternatives out of prolonged direct sunlight, which can fade some finishes, and store them away from harder materials that could scratch the surface. With gentle care, a coral-inspired gift keeps its colour for years.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>35th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/34th/" class="card year-card"><div class="num">34<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Opal anniversary</div></a>
+        <a href="/anniversaries/36th/" class="card year-card"><div class="num">36<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Slate anniversary</div></a>
+        <a href="/materials/coral/" class="card year-card"><div class="alias">All coral gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

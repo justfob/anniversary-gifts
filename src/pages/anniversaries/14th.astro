@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts14 } from '../../data/gifts14';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(14)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts14.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 14th wedding anniversary?', a: 'Ivory is the traditional fourteenth-anniversary gift, with glass often listed as the modern alternative. Opals and dahlias are also associated with the year. Because genuine ivory is unethical and widely restricted, couples today almost always choose responsible alternatives or ivory-toned gifts.' },
+  { q: 'Is it acceptable to give real ivory?', a: 'No. Genuine ivory trade is illegal or heavily restricted in most countries and drives the killing of elephants. Ethical alternatives such as tagua nut, resin, bone china and cream-toned ceramics give the same warm look without the harm. A reputable seller will name the material clearly.' },
+  { q: 'Why is ivory associated with fourteen years of marriage?', a: 'Ivory has long symbolized purity, endurance and quiet strength — qualities that deepen over fourteen years together. Its warm, luminous finish suggests something treasured and kept, which is a fitting emblem for a marriage that has settled into lasting confidence.' },
+  { q: 'What is a good ivory alternative for a gift?', a: 'Tagua nut, or vegetable ivory, is a sustainable plant material that takes a fine polish. Bone china, cream-glazed stoneware and high-quality resin also echo the look. Choose an alternative that clearly states its material, and consider how the recipient will use and care for it.' },
+  { q: 'What is a good budget for a 14th anniversary gift?', a: 'There is no fixed rule. Thoughtful ivory-toned gifts start around $18 for a small keepsake or ornament and rise to $200 or more for quality tableware, a handmade piece or a personalised keepsake. Thought and personalisation usually matter more than the amount spent.' },
+  { q: 'How do I care for an ivory-toned gift?', a: 'Wash ceramics in warm soapy water and wipe resin or plant-based pieces with a soft damp cloth. Keep cream-toned items out of strong direct sunlight, which can darken some materials, and store them away from anything that might scratch or stain the surface.' },
+];
+---
+
+<BaseLayout
+  title="14th Anniversary Gifts: 18 Ivory Gift Ideas (2026 Guide)"
+  description="Celebrate fourteen years with 18 ivory anniversary gifts — warm-toned jewellery, home pieces, tableware and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '14th Anniversary Gifts: 18 Ivory Gift Ideas',
+      description: 'A complete guide to the fourteenth ivory anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 ivory anniversary gifts', numberOfItems: gifts14.length,
+      itemListElement: gifts14.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The ivory anniversary · year fourteen</p>
+      <h1>Fourteen years, warm and enduring.</h1>
+      <p class="lead">Ivory is the traditional gift for a fourteenth wedding anniversary — a warm, luminous tone long associated with purity and strength. Here are 18 modern, ethically minded ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What fourteen years means</p>
+      <h2>Why ivory fits the fourteenth anniversary</h2>
+      <p>Fourteen years carries a particular kind of confidence. A couple knows what works, what lasts and what is worth keeping. Ivory suits that stage: warm rather than stark, classic without being old-fashioned, and enduring in the way that a well-chosen thing endures. Its soft cream tone flatters almost every setting and pairs easily with both bold and neutral palettes.</p>
+      <p>The traditional fourteenth-anniversary material is ivory, with glass offered as the modern alternative; opals and dahlias are also associated with the year. Because genuine ivory is not ethically acceptable, this guide focuses on responsible alternatives — plant-based, resin and bone-free materials with the same warm finish — alongside ivory-toned ceramics, textiles and keepsakes that carry the symbolism without the harm.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 ivory anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts14.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts14.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right ivory gift</h2>
+      <h3>Choose ethical alternatives</h3>
+      <p>Genuine ivory is illegal or heavily restricted in most countries and is deeply harmful to elephant populations. Look instead for plant-based ivory alternatives such as tagua nut, or for resin, ceramic, bone china and cream-toned natural materials that echo the look. A reputable seller will state the material clearly — if a listing is vague, ask before buying.</p>
+      <h3>Start with the person, not the material</h3>
+      <p>The best fourteenth-anniversary gift fits a life already in progress. A partner who hosts will use an ivory-toned serving bowl for years; someone who loves jewellery will wear a warm cream pendant often. Match the object to a real habit and it becomes part of daily life rather than a shelf ornament.</p>
+      <h3>Understand the material</h3>
+      <p>Tagua nut, also called vegetable ivory, is a sustainable plant seed that takes a fine polish and ages beautifully. Bone china is translucent and strong, while cream glazes on stoneware give a relaxed, everyday warmth. Resin alternatives are affordable and consistent but can yellow in sunlight. Check what the piece is actually made from before you pay a premium.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Engraved initials, a printed wedding date or a small hand-painted motif make an ivory-toned gift personal. On ceramics, a maker's glaze choice is part of the character; on jewellery, a short engraving on the reverse keeps the front clean. Ask for a proof and keep the wording short and specific.</p>
+      <h3>Care and longevity</h3>
+      <p>Cream and ivory tones show marks, so choose finishes that can be cleaned gently. Wash ceramics in warm soapy water, wipe resin with a soft damp cloth and keep plant-based pieces away from prolonged direct sunlight, which can darken them. With modest care, an ivory-toned gift keeps its warm, luminous finish for years.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>14th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/13th/" class="card year-card"><div class="num">13<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Lace anniversary</div></a>
+        <a href="/anniversaries/15th/" class="card year-card"><div class="num">15<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Crystal anniversary</div></a>
+        <a href="/materials/ivory/" class="card year-card"><div class="alias">All ivory gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

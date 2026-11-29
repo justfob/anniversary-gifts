@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts6 } from '../../data/gifts6';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(6)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts6.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 6th wedding anniversary?', a: 'Iron, sometimes paired with candy, is the traditional sixth-anniversary gift in both the United States and the United Kingdom. Modern lists suggest wood, and amethyst and calla lilies are also associated with the year. Iron offers durable gifts that suit everyday use as well as display.' },
+  { q: 'Why is iron associated with six years of marriage?', a: 'Iron is shaped by intense heat and hammering, emerging stronger and more reliable than before. It is a natural symbol for a marriage that has been tested by time and grown steadier — protective, dependable and unbroken after six years together.' },
+  { q: 'What is the difference between cast iron and wrought iron?', a: 'Cast iron is melted and poured into a mould, making it excellent at retaining heat and ideal for cookware. Wrought iron is heated and worked by hand, giving it a fibrous strength prized in decorative pieces. Cast iron can be heavy and brittle if dropped; wrought iron is more resistant to impact.' },
+  { q: 'Will an iron gift rust?', a: 'Unprotected iron will rust when exposed to moisture. Cookware is seasoned with oil to create a natural barrier, while decorative pieces rely on wax, oil, blackening or powder coating. Dry iron promptly and avoid prolonged contact with water to keep it in good condition.' },
+  { q: 'What is a good budget for a 6th anniversary gift?', a: 'There is no fixed rule. Thoughtful iron gifts start around $15 for a bookmark or keychain and rise to $150 or more for a quality skillet, a hand-forged piece or a personalised plaque. Meaning and personalisation usually matter more than the amount spent.' },
+  { q: 'How do I care for a cast-iron gift?', a: 'Wash it with warm water and a little mild soap, dry it immediately, then wipe a thin layer of neutral oil over the surface. Avoid soaking, dishwasher cycles and abrasive scourers, all of which damage the seasoning. Over time the surface becomes darker, smoother and more naturally non-stick.' },
+];
+---
+
+<BaseLayout
+  title="6th Anniversary Gifts: 18 Iron Gift Ideas (2026 Guide)"
+  description="Celebrate six years with 18 iron anniversary gifts — jewellery, home pieces, kitchen tools and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '6th Anniversary Gifts: 18 Iron Gift Ideas',
+      description: 'A complete guide to the sixth iron anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 iron anniversary gifts', numberOfItems: gifts6.length,
+      itemListElement: gifts6.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The iron anniversary · year six</p>
+      <h1>Six years, forged and dependable.</h1>
+      <p class="lead">Iron is the traditional gift for a sixth wedding anniversary — shaped by fire, strengthened by hammering and built to last. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What six years means</p>
+      <h2>Why iron fits the sixth anniversary</h2>
+      <p>Six years in, a marriage has been tested often enough to know its own strength. The early adjustments are behind you, and what remains is something dependable that has been tempered rather than broken. Iron tells that story well. It is formed in intense heat, worked by hand and made stronger for the process — the backbone of a household in every sense.</p>
+      <p>Traditions are fairly consistent: iron, sometimes paired with candy, is the standard sixth-anniversary material in both the US and the UK, while modern lists suggest wood. Amethyst and calla lilies are also associated with the year. This guide focuses on iron for its range — from hand-forged jewellery and a cast-iron skillet to engraved plaques and practical pieces for the home.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 iron anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts6.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts6.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right iron gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best sixth-anniversary gift fits a life already in progress. A partner who cooks every week will reach for a seasoned cast-iron skillet far more often than a decorative object; someone who loves books will notice an engraved bookmark daily. Choose around a real habit and the gift becomes part of the routine.</p>
+      <h3>Know your iron</h3>
+      <p>Cast iron is poured into a mould and holds heat exceptionally well, which makes it ideal for cookware. Wrought iron is worked by hand and is valued for its fibrous, low-carbon strength in decorative pieces. Blackened or powder-coated steel offers a darker, low-maintenance finish. Avoid confusing solid iron with thin plating; weight and a slightly uneven surface often signal the real thing.</p>
+      <h3>Finish and rust protection</h3>
+      <p>Iron can rust, so ask how the piece is protected. A seasoned oil layer suits cookware, while wax, oils or a baked-on coating protect decorative items. Hand-forged pieces often keep a dark mill scale that many people love for its character. For outdoor use, galvanized or weather-resistant finishes are worth the extra cost.</p>
+      <h3>Weight and fixing matter</h3>
+      <p>Iron is dense and heavy, which gives it presence but matters for wall art, shelves and plant stands. Check the fixing hardware and use proper wall anchors for anything mounted. For jewellery, a lighter gauge and a smooth inner surface keep a cuff comfortable through a full day of wear.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Laser engraving, etching and hand-stamping all work well on iron. Deep engraving reads clearly and lasts; a dark-filled mark stands out against a blackened surface. Provide short, specific text — six years, a wedding date or two initials — and request a proof before the maker commits.</p>
+      <h3>Care and longevity</h3>
+      <p>Dry iron promptly after contact with water and oil cookware after washing to build a natural seasoning. Avoid soaking and harsh scouring pads, which strip protective layers. With modest care, an iron gift resists wear and quietly gains character year after year.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>6th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/5th/" class="card year-card"><div class="num">5<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Wood anniversary</div></a>
+        <a href="/anniversaries/7th/" class="card year-card"><div class="num">7<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Copper anniversary</div></a>
+        <a href="/materials/iron/" class="card year-card"><div class="alias">All iron gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Engraved wooden bookmark"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#9C6B3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 60 h80 v270 l-40 -32 l-40 32 Z" fill="#E7CEA9" stroke-width="7"/>
+    <path d="M170 132.5 q15 -8 30 0 t30 0 M170 207.5 q18 8 36 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/>
+    <text x="200" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#6E4626" stroke="none">5</text>
+    <path d="M180 200 h40 M180 230 h40 M180 260 h40" stroke="#6E4626" stroke-width="3"/></g></svg>

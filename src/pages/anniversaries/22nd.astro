@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts22 } from '../../data/gifts22';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(22)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts22.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 22nd wedding anniversary?', a: 'Copper is the traditional twenty-second-anniversary gift in most lists, with bronze offered as the modern alternative. Turquoise and lilies are also associated with the year. Copper offers warm, lasting gifts from jewellery and vases to home and bar pieces.' },
+  { q: 'Why is copper associated with twenty-two years of marriage?', a: 'Copper conducts warmth and develops a rich surface that records how it has been used. That is a fitting image for a marriage in its twenty-second year — dependable, generous with warmth and more characterful with time.' },
+  { q: 'Is copper the same as the 7th-anniversary copper gift?', a: 'The material is the same, but copper returns at twenty-two with a different emphasis: less on newness and more on the patina and character that two decades of use bring. The gift ideas in this guide are chosen to suit a later stage of marriage.' },
+  { q: 'Will a copper gift tarnish or turn green?', a: 'Unlacquered copper gradually darkens and can develop green verdigris, which many people value as a protective, characterful patina. Lacquered copper keeps its bright finish. If you prefer a shine, choose lacquered or plan to polish the piece occasionally with a copper cleaner.' },
+  { q: 'What is a good budget for a 22nd anniversary gift?', a: 'There is no fixed rule. Thoughtful copper gifts start around $18 for a keychain, coasters or small tray and rise to $200 or more for a quality vase, a handmade piece or a personalised keepsake. Meaning usually matters more than the amount spent.' },
+  { q: 'How do I care for a copper gift?', a: 'Dust lacquered copper with a soft dry cloth; for unlacquered pieces, polish with a copper cleaner or a lemon-and-salt paste and dry thoroughly. Keep copper away from prolonged moisture and harsh chemicals, and ensure any food-contact piece has a safe lining.' },
+];
+---
+
+<BaseLayout
+  title="22nd Anniversary Gifts: 18 Copper Gift Ideas (2026 Guide)"
+  description="Celebrate twenty-two years with 18 copper anniversary gifts — jewellery, home pieces, keepsakes and barware. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '22nd Anniversary Gifts: 18 Copper Gift Ideas',
+      description: 'A complete guide to the twenty-second copper anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 copper anniversary gifts', numberOfItems: gifts22.length,
+      itemListElement: gifts22.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The copper anniversary · year twenty-two</p>
+      <h1>Twenty-two years, warm and conductive.</h1>
+      <p class="lead">Copper is the traditional gift for a twenty-second wedding anniversary — warm, conductive and developed into something richer by the years. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What twenty-two years means</p>
+      <h2>Why copper fits the twenty-second anniversary</h2>
+      <p>Copper returns at twenty-two years, and it returns changed. Like a marriage that has conducted warmth and energy through two decades, copper carries heat beautifully and develops a surface that tells the story of where it has been. It is practical and decorative at once — a fitting emblem for a partnership that is both useful and deeply loved.</p>
+      <p>The traditional twenty-second-anniversary material is copper, with bronze listed as the modern alternative in many lists. Turquoise and lilies are also associated with the year. This guide focuses on copper for its range — from jewellery and vases to bookends, wind chimes and pieces engraved with the date.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 copper anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts22.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts22.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right copper gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best twenty-second-anniversary gift fits a life already in progress. A partner who loves a warm, lived-in home will place a copper vase where the light catches it; someone who enjoys a well-set desk will use a copper plaque daily. Match the object to a real habit and it becomes part of the routine.</p>
+      <h3>Know your copper</h3>
+      <p>Solid copper is heavy, warm to the touch and an excellent conductor; copper-plated items are lighter and cheaper but can wear through at edges. Hammered and hand-raised pieces carry small variations that signal real craft. Look for a clear material description and check whether the piece is lacquered or left to develop a natural patina.</p>
+      <h3>Patina: feature or flaw?</h3>
+      <p>Unlacquered copper darkens and can develop green verdigris over time, a living finish that many people prize for its character. Lacquered copper keeps its bright rose-gold shine and needs only gentle dusting. Decide which look the recipient prefers before buying, and remember that food-contact pieces should have a safe lining.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Engraving and etching both work well on copper. A wedding date, two initials or a short phrase on a plaque, keychain or keepsake box makes the gift personal. Request a proof, keep the wording short and confirm the maker can engrave the exact piece you have chosen rather than a similar one.</p>
+      <h3>Care and longevity</h3>
+      <p>Dust lacquered pieces with a soft cloth and avoid abrasive cleaners. Unlacquered copper can be left to age or polished with a copper cleaner or lemon-and-salt paste, then dried thoroughly. Keep it away from prolonged moisture and harsh chemicals, and the warm surface will last for years.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>22nd anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/21st/" class="card year-card"><div class="num">21<span class="serif" style="font-size:1.1rem;vertical-align:top">st</span></div><div class="alias">Brass anniversary</div></a>
+        <a href="/anniversaries/23rd/" class="card year-card"><div class="num">23<span class="serif" style="font-size:1.1rem;vertical-align:top">rd</span></div><div class="alias">Silver anniversary</div></a>
+        <a href="/materials/copper/" class="card year-card"><div class="alias">All copper gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

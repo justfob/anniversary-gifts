@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Hand-carved wooden ring"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#9C6B3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 130 C 140 130, 110 180, 110 230 C 110 285, 150 315, 200 315 C 250 315, 290 285, 290 230 C 290 180, 260 130, 200 130 Z" fill="#E7CEA9" stroke-width="10"/>
+    <path d="M200 130 C 175 130, 160 150, 160 175 C 160 195, 180 205, 200 205 C 220 205, 240 195, 240 175 C 240 150, 225 130, 200 130 Z" fill="#FFFFFF" stroke="#6E4626" stroke-width="3"/>
+    <path d="M125 248.75 q37.5 -8 75 0 t75 0 M125 265.25 q45 8 90 0" stroke="#6E4626" stroke-width="2" opacity="0.5"/></g></svg>

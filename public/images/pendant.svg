@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Engraved copper pendant necklace"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#B87333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M200 70 C 165 70, 150 95, 150 120 C 150 145, 175 160, 200 175 C 225 160, 250 145, 250 120 C 250 95, 235 70, 200 70 Z" fill="#F3E4D3"/>
+    <circle cx="200" cy="70" r="10" fill="#FFFFFF"/>
+    <path d="M200 20 v40 M170 30 q30 -22 60 0" stroke="#A65D2E"/>
+    <text x="200" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#3A2A1E" stroke="none">7</text>
+    <path d="M120 175 C 120 300, 280 300, 280 175" stroke="#A65D2E" stroke-width="3"/></g></svg>

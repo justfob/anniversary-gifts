@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="alum anniversary gift illustration"><rect width="400" height="400" fill="#FFFFFF"/><g fill="none" stroke="#8A959E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="200" cy="200" r="122" fill="#D9E0E5" stroke-width="10"/>
+    <circle cx="200" cy="200" r="94" fill="#FFFFFF" stroke="#5C6872" stroke-width="4"/>
+    <path d="M200 120 l18 80 l-18 80 l-18 -80 Z" fill="#8A959E" stroke="none"/>
+    <path d="M200 120 l18 80 h-18 Z" fill="#5C6872" stroke="none"/>
+    <path d="M120 200 h160 M200 120 v160" stroke="#5C6872" stroke-width="1.5"/>
+    <text x="200" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#2F3A42" stroke="none">N</text>
+    <circle cx="200" cy="200" r="8" fill="#2F3A42" stroke="none"/><text x="200" y="275" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#2F3A42" stroke="none">10</text></g></svg>

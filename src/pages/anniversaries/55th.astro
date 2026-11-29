@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts55 } from '../../data/gifts55';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(55)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts55.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 55th wedding anniversary?', a: 'Gold, paired with the rose, is both the traditional and modern fifty-fifth-anniversary gift. Gold has symbolized enduring, imperishable love for centuries and is a natural choice for a milestone of fifty-five years.' },
+  { q: 'Why is gold associated with the fifty-fifth anniversary?', a: 'Gold does not tarnish, rust or lose its lustre — it stays warm and precious however long it is kept. That makes it a fitting emblem for a marriage that has grown richer through fifty-five years rather than diminished.' },
+  { q: 'What is the difference between solid gold, gold-filled and gold-plated?', a: 'Solid gold is gold throughout and keeps its value; karat describes its purity. Gold-filled has a thick bonded gold layer over a base metal and is very durable. Gold-plated has a much thinner layer that can wear off with regular use. Check the hallmark to know what you are buying.' },
+  { q: 'Does gold tarnish?', a: 'Solid gold does not tarnish, rust or corrode, though it can collect soap or lotion that dulls its shine and can be gently washed off. Gold-tone finishes over base metal can wear or discolour over time, so they need gentler care.' },
+  { q: 'What is a good budget for a 55th anniversary gift?', a: 'There is no fixed rule. Gold-tone keepsakes and home pieces start around $20, gold-filled jewellery is often $50 to $150, and solid gold pieces run from $150 to well into the hundreds. Meaning usually matters more than the amount spent.' },
+  { q: 'How should I care for a gold gift?', a: 'Wash gold jewellery in mild soap and warm water and dry with a soft cloth. Store it separately from harder stones to avoid scratches. For gold-tone homeware, use a soft dry cloth and avoid abrasive cleaners that can damage the finish.' },
+];
+---
+
+<BaseLayout
+  title="55th Anniversary Gifts: 18 Gold Gift Ideas (2026 Guide)"
+  description="Celebrate fifty-five years with 18 gold anniversary gifts — jewellery, home pieces, keepsakes and gold-toned designs. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '55th Anniversary Gifts: 18 Gold Gift Ideas',
+      description: 'A complete guide to the fifty-fifth gold anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 gold anniversary gifts', numberOfItems: gifts55.length,
+      itemListElement: gifts55.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The gold anniversary · year fifty-five</p>
+      <h1>Fifty-five years, imperishable and warm.</h1>
+      <p class="lead">Gold is the traditional gift for a fifty-fifth wedding anniversary — a metal that does not tarnish but only becomes more precious. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What fifty-five years means</p>
+      <h2>Why gold fits the fifty-fifth anniversary</h2>
+      <p>Fifty-five years is a rare and generous span of shared life. Gold has symbolized enduring love for millennia precisely because it does not rust, corrode or lose its lustre — it remains as warm and valuable as the day it was made. That is a fitting emblem for a bond the years have only enriched.</p>
+      <p>Gold, paired with the rose, is both the traditional and modern fifty-fifth-anniversary material. This guide focuses on gold for its range — from fine jewellery in solid gold to gold-toned home pieces, keepsakes and personalised gifts — with clear guidance on karat, plating and how to care for each type.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 gold anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts55.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts55.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right gold gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best fifty-fifth-anniversary gift fits a life already in progress. A partner who has worn the same wedding band for decades will appreciate a fine gold piece; someone who loves a warm, elegant home will treasure a gold-toned frame or tray. Match the object to a real habit and it becomes part of daily life.</p>
+      <h3>Understand karat and plating</h3>
+      <p>Karat describes purity: 24k is pure gold, while 18k and 14k mix gold with other metals for strength and are the usual choices for wearable jewellery. Gold-filled pieces have a thick bonded layer of gold and last far longer than thin gold plating, which can wear through at edges and points of contact. Check the hallmark before paying a premium.</p>
+      <h3>Solid gold, gold-filled or gold-tone?</h3>
+      <p>Solid gold keeps its value and never tarnishes, making it the most lasting choice for jewellery. Gold-filled offers much of the look at a lower cost. Gold-tone homeware uses a finish over base metal — beautiful and affordable, but it should be treated gently. Choose the tier that suits the recipient and the way the piece will be used.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>Engraving on gold and gold-tone pieces suits dates, initials or a short phrase. Laser engraving is crisp and permanent; hand-engraving has a softer character. Request a proof, keep the wording short and confirm the maker can engrave the exact item you have chosen.</p>
+      <h3>Care and longevity</h3>
+      <p>Clean gold jewellery with mild soap, warm water and a soft cloth; it does not tarnish, though soap buildup can dull its shine. Store soft gold separately from harder gems to prevent scratches. Wipe gold-tone homeware with a soft dry cloth and avoid abrasive cleaners that can wear the finish.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>55th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/54th/" class="card year-card"><div class="num">54<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Metal anniversary</div></a>
+        <a href="/anniversaries/56th/" class="card year-card"><div class="num">56<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Platinum anniversary</div></a>
+        <a href="/materials/gold/" class="card year-card"><div class="alias">All gold gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

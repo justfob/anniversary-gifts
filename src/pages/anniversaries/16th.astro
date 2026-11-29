@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gifts16 } from '../../data/gifts16';
+import { getAnniversary } from '../../data/years';
+
+const a = getAnniversary(16)!;
+const categories = ['All gifts', ...Array.from(new Set(gifts16.map((g) => g.category)))];
+const faqs = [
+  { q: 'What is the traditional gift for a 16th wedding anniversary?', a: 'Wax, often paired with silver, is the traditional sixteenth-anniversary gift in many lists, and silver is the modern alternative in others. Peridot and sweet peas are also associated with the year. Wax is the more unusual choice, with gifts ranging from candles and seal kits to beeswax wraps.' },
+  { q: 'Why is wax associated with sixteen years of marriage?', a: 'Wax seals letters, candles mark celebrations and melts hold fragrance — all small, warm gestures that carry memory. It is soft when warmed and lasting once set, a fitting image for a marriage built on countless small acts of care over sixteen years.' },
+  { q: 'Can I give both wax and silver for the sixteenth anniversary?', a: 'Yes. Many couples combine the two — a wax seal kit paired with a silver letter opener, or scented candles beside a silver candle holder. Mixing the traditional and modern materials is a thoughtful way to mark the year.' },
+  { q: 'Which wax is best for candles?', a: 'Soy and coconut waxes burn cleanly and hold fragrance well, beeswax gives a natural honey scent and a steady flame, and paraffin is the cheapest option but may produce more soot. Look for a cotton or wood wick and a clear statement of what the wax is made from.' },
+  { q: 'What is a good budget for a 16th anniversary gift?', a: 'There is no fixed rule. Thoughtful wax gifts start around $12 for a beeswax wrap set or a small candle and rise to $150 or more for a personalised seal kit, a large candle collection or a premium holder. Thought usually matters more than the amount spent.' },
+  { q: 'How do I use and care for a wax seal kit?', a: 'Melt the sealing wax gently over a flame or in a glue-gun style melter, pour onto the envelope or card, and press the stamp firmly for a few seconds. Store wax sticks in a cool place away from sunlight, and wipe the stamp head after use to keep the design crisp for years.' },
+];
+---
+
+<BaseLayout
+  title="16th Anniversary Gifts: 18 Wax Gift Ideas (2026 Guide)"
+  description="Celebrate sixteen years with 18 wax anniversary gifts — candles, seals, melts, wraps and personalised keepsakes. Each pick includes honest advice, specs and who it suits."
+  type="article"
+  schema={[
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: '16th Anniversary Gifts: 18 Wax Gift Ideas',
+      description: 'A complete guide to the sixteenth wax anniversary with 18 curated gift ideas.',
+      author: { '@type': 'Organization', name: 'Anniversary Gift Atlas' },
+      datePublished: '2026-01-01', dateModified: '2026-11-24',
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: '18 wax anniversary gifts', numberOfItems: gifts16.length,
+      itemListElement: gifts16.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name })),
+    },
+  ]}
+>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="container">
+      <p class="eyebrow">The wax anniversary · year sixteen</p>
+      <h1>Sixteen years, kept warm.</h1>
+      <p class="lead">Wax is a traditional gift for a sixteenth wedding anniversary — the material of seals, candles and small warm gestures. Here are 18 different ways to give it, chosen for different budgets, tastes and lives.</p>
+      <div class="hero-actions">
+        <a href="#gifts" class="btn btn-primary">See all 18 gifts</a>
+        <a href="#buying-guide" class="btn btn-outline">How to choose</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow prose">
+      <p class="eyebrow">What sixteen years means</p>
+      <h2>Why wax fits the sixteenth anniversary</h2>
+      <p>Sixteen years is marked by warmth rather than spectacle. The relationship is established, the home is lived-in, and the gestures that matter are often small: a lit candle at dinner, a letter sealed by hand, a thoughtful note left on a desk. Wax is the material of exactly those rituals. Soft when warmed, lasting when set, it carries memory in a notably human way.</p>
+      <p>Traditions vary by country: wax, often paired with silver, is the classic sixteenth-anniversary material, while silver is the modern alternative in many lists. Peridot and sweet peas are also associated with the year. This guide focuses on wax for its range — from scented candles and seal kits to beeswax wraps and personalised keepsakes.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The curated list</p>
+        <h2>18 wax anniversary gifts</h2>
+        <p>Each pick includes a detailed explanation, specifications, honest pros and cons, and a direct link to a real product where you can check the latest price and details. Use the filters to jump to a category.</p>
+        <p class="source-note">Prices are approximate in US dollars and may change — always check the retailer's listing for the live price and availability.</p>
+      </div>
+
+      <div class="filterbar" id="filters" role="group" aria-label="Filter gifts by category">
+        {categories.map((c, i) => <button type="button" class:list={[{ active: i === 0 }]} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="toc">
+        <h4>Quick index</h4>
+        <div class="toc-grid">
+          {gifts16.map((g, i) => <a href={`#${g.id}`}>{String(i + 1).padStart(2, '0')} · {g.name}</a>)}
+        </div>
+      </div>
+
+      <div id="gift-list">
+        {gifts16.map((g, i) => (
+          <article class="gift-card" id={g.id} data-category={g.category}>
+            <div class="gift-card-media">
+              <img src={g.image} alt={g.imageAlt} width="400" height="400" loading="lazy" />
+              <span class="illustration-tag">Illustration</span>
+            </div>
+            <div class="gift-card-body">
+              <div class="gift-card-head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:4px">{String(i + 1).padStart(2, '0')} · {g.category}</p>
+                  <h3>{g.name}</h3>
+                </div>
+                <span class="retailer-badge" data-retailer={g.retailer}>{g.retailer}</span>
+              </div>
+              <div class="gift-meta">
+                <span>{g.priceRange}</span>
+                <span>For {g.recipient}</span>
+                <span>{g.blocks.length} detailed sections</span>
+              </div>
+              <p class="product-line">Featured product: <strong>{g.productTitle}</strong></p>
+              <p class="gift-intro">{g.intro}</p>
+              <ul class="gift-blocks">
+                {g.blocks.map((b) => <li><strong>{b.heading}.</strong> {b.body}</li>)}
+              </ul>
+              <div class="gift-details">
+                <div><h4>Key specs</h4><ul>{g.specs.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Why it works</h4><ul>{g.pros.map((s) => <li>{s}</li>)}</ul></div>
+                <div><h4>Things to consider</h4><ul>{g.cons.map((s) => <li>{s}</li>)}</ul></div>
+              </div>
+              <div class="gift-cta">
+                <a href={g.productUrl} class="btn btn-primary btn-sm" rel="sponsored nofollow" target="_blank" noreferrer>View on {g.retailer} →</a>
+                <span class="disclosure-inline">Prices are approximate and may change. <a href="/affiliate-disclosure/">Affiliate disclosure</a></span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buying-guide" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container narrow prose">
+      <p class="eyebrow">Buying guide</p>
+      <h2>How to choose the right wax gift</h2>
+      <h3>Start with the person, not the material</h3>
+      <p>The best sixteenth-anniversary gift fits a life already in progress. A partner who loves a calm evening will use scented candles again and again; someone who writes letters by hand will treasure a wax seal kit. Match the object to a real habit and it becomes a small ceremony rather than a shelf ornament.</p>
+      <h3>Know your wax</h3>
+      <p>Soy and coconut waxes burn cleanly and hold fragrance well; beeswax gives a natural honey scent and a warm flame; paraffin is inexpensive but can produce more soot. Check the wick material — cotton or wood wicks are preferable to those with metal cores. For seal kits, look for sealing wax that melts at a manageable temperature and a stamp with a comfortable handle.</p>
+      <h3>Scent and setting matter</h3>
+      <p>Fragrance is personal, so choose a scent the recipient already enjoys rather than a bold new trend. Subtle notes of cedar, lavender, citrus or vanilla suit most homes. Consider where the candle will burn: a wide jar is safer on a coffee table, while tapers suit a dinner setting. Always pair candles with a stable, heat-resistant holder.</p>
+      <h3>Personalisation is where the meaning lives</h3>
+      <p>A custom wax seal with initials, a monogrammed candle label or a printed date on a gift set turns wax into something personal. For seals, choose a design that reads clearly at small size — two initials and a date usually work best. Ask for a proof before the die is cut, since custom stamps are rarely returnable.</p>
+      <h3>Care and safety</h3>
+      <p>Trim candle wicks to about a quarter inch before lighting, burn on a heat-resistant surface and never leave a flame unattended. Keep wax away from direct sunlight and heat, which can soften or discolour it. Store seal sticks in a cool drawer. With simple care, a wax gift brings warmth to many anniversaries.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>16th anniversary FAQ</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Explore nearby years</h2>
+      <div class="grid grid-3">
+        <a href="/anniversaries/15th/" class="card year-card"><div class="num">15<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Crystal anniversary</div></a>
+        <a href="/anniversaries/17th/" class="card year-card"><div class="num">17<span class="serif" style="font-size:1.1rem;vertical-align:top">th</span></div><div class="alias">Furniture anniversary</div></a>
+        <a href="/materials/wax/" class="card year-card"><div class="alias">All wax gifts →</div><div class="material">Browse by material</div></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+    const cards = document.querySelectorAll<HTMLElement>('.gift-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'All gifts';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          (card as HTMLElement).style.display = filter === 'All gifts' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

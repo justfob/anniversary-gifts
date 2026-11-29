@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { materials, getMaterial } from '../../data/materials';
+import { anniversaries } from '../../data/years';
+
+export function getStaticPaths() {
+  return materials.map((m) => ({ params: { slug: m.slug }, props: { material: m } }));
+}
+const { material } = Astro.props;
+const related = anniversaries.filter((a) => material.years.includes(a.year));
+---
+
+<BaseLayout
+  title={`${material.name} Anniversary Gifts — Meaning & Years`}
+  description={`${material.description} See which anniversary years use ${material.name.toLowerCase()} as a traditional or modern gift material.`}
+>
+  <section class="section-tight">
+    <div class="container">
+      <a href="/materials/" class="back-link">← All materials</a>
+      <div style={`width:64px;height:8px;background:${material.color};border-radius:3px;margin-bottom:20px`}></div>
+      <p class="eyebrow">Anniversary material</p>
+      <h1>{material.name}</h1>
+      <p class="lead narrow">{material.description}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <h2>What {material.name.toLowerCase()} symbolises</h2>
+      <div class="card narrow">
+        <h3>{material.symbol}</h3>
+        <p>{material.description}</p>
+        <p class="muted">This material appears in {material.years.length} {material.years.length === 1 ? 'anniversary' : 'anniversaries'} across the traditional and modern gift lists.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Anniversary years using {material.name.toLowerCase()}</h2>
+      <div class="grid grid-4">
+        {related.map((a) => (
+          <a href={`/anniversaries/${a.slug}/`} class="card year-card">
+            <div class="num">{a.year}<span class="serif" style="font-size:1.1rem;vertical-align:top">{a.ordinal.slice(String(a.year).length)}</span></div>
+            <div class="alias">{a.alias}</div>
+          </a>
+        ))}
+      </div>
+      {related.length === 0 && <p class="muted">No years listed yet.</p>}
+    </div>
+  </section>
+</BaseLayout>
